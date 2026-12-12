@@ -7,6 +7,13 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = [f"G{i:02d}" for i in range(1, 16)]
+LEGACY_SESSION = "fall-2026"
+
+
+def session_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r"(?:spring|summer|fall|winter)-[0-9]{4}", value):
+        raise ValueError("session must look like fall-2026")
+    return value
 
 
 def text(record, key, maximum=500):
@@ -32,7 +39,7 @@ def url(record, key, required=False, github=False):
 def validate(record, kind):
     if not isinstance(record, dict):
         raise ValueError("record must be a JSON object")
-    allowed = {"id", "group", "title", "summary", "repository", "demo", "submission", "tags"} if kind == "projects" else {"id", "name", "github", "website"}
+    allowed = {"id", "group", "title", "summary", "repository", "demo", "submission", "tags", "session"} if kind == "projects" else {"id", "name", "github", "website", "session"}
     if set(record) - allowed:
         raise ValueError(f"Unexpected fields: {sorted(set(record) - allowed)}")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", text(record, "id", 80)):
@@ -56,18 +63,27 @@ def validate(record, kind):
         text(record, "name", 100)
         url(record, "github", required=True, github=True)
         url(record, "website", required=True)
-    return record
+    # Original untagged records always belong to Fall 2026.
+    return dict(record, session=session_id(record.get("session", LEGACY_SESSION)))
 
 
 def catalog():
-    data = {"groups": GROUPS, "projects": [], "students": []}
+    session = json.loads((ROOT / "data/session.json").read_text(encoding="utf-8"))
+    session_id(session.get("id"))
+    for key in ("label", "organization", "team"):
+        text(session, key, 100)
+    url(session, "team_url", required=True, github=True)
+    if session["team_url"] != f"https://github.com/orgs/{session['organization']}/teams/{session['team']}":
+        raise ValueError("team_url must match the configured organization and team")
+    data = {"session": session, "groups": GROUPS, "projects": [], "students": []}
     for kind in ("projects", "students"):
         seen = set()
         for path in sorted((ROOT / "data" / kind).glob("*.json")):
             record = validate(json.loads(path.read_text(encoding="utf-8")), kind)
-            if record["id"] in seen:
+            key = (record["session"], record["id"])
+            if key in seen:
                 raise ValueError(f"Duplicate {kind} id: {record['id']}")
-            seen.add(record["id"])
+            seen.add(key)
             data[kind].append(record)
     return data
 

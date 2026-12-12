@@ -1,5 +1,11 @@
 # Publish your work
 
+## Current session: Fall 2026
+
+The gallery currently features **Fall 2026**, associated with the `fall-2026-class` student team in **GBU-GEC019F**. Use `"session": "fall-2026"` in both project and portfolio listings. Keep this class team separate from your project group identifier, G01–G15. Team membership and repository access are managed by the teaching team; adding a listing does not grant access.
+
+Class team: https://github.com/orgs/GBU-GEC019F/teams/fall-2026-class (GitHub sign-in may be required).
+
 ## Group project listing
 
 1. Check your assigned group, G01–G15. Keep each distinct project in a separate repository, for example `g01-p01-project-name`. Use `main` for stable work and `dev` for development.

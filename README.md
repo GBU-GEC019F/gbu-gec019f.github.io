@@ -8,6 +8,8 @@ The site lists work from 15 groups (G01–G15) and links to student-owned portfo
 
 ## Update the website
 
+Current session: **Fall 2026**, student team **`fall-2026-class`** in **GBU-GEC019F**. `data/session.json` selects the current session and its team link. Project and student records include `"session": "fall-2026"`; the public gallery and portfolio directory show the current session only. Older untagged records remain assigned to Fall 2026, even when the current session changes. IDs may repeat across different sessions. When opening a future session, update the session configuration, visible HTML fallback, and submission templates; retain past records with their original session tags.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Add project JSON records to `data/projects/` and portfolio JSON records to `data/students/`. Never place student IDs, grades, credentials, private reports, teacher notes, or the instructor's private project source here.
 
 `main` is published. Use `dev` for integration work and `feature/<short-name>` for changes. Open pull requests into `main` for publication review. Students should fork this website repository when contributing a listing.

@@ -28,7 +28,7 @@ function empty(title, description, action, href) {
 }
 function renderProjects(syncURL = true) {
   const query = el('search').value.trim().toLowerCase();
-  const records = catalog.projects.filter(p => (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.summary, p.group, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
+  const records = catalog.projects.filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.summary, p.group, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
   for (const button of el('group-filters').children) button.setAttribute('aria-pressed', String(button.dataset.group === activeGroup));
   el('collection-title').textContent = activeGroup === 'all' ? 'All groups' : 'Group ' + activeGroup;
   el('result-count').textContent = records.length + (records.length === 1 ? ' published project' : ' published projects');
@@ -38,7 +38,7 @@ function renderProjects(syncURL = true) {
       const box = empty('No matching projects.', 'Try a different keyword or group. The collection only includes reviewed, published listings.', 'Clear search and show all groups', '#projects');
       box.querySelector('a').addEventListener('click', event => { event.preventDefault(); activeGroup = 'all'; el('search').value = ''; renderProjects(); el('search').focus(); });
       list.append(box);
-    } else list.append(empty(activeGroup === 'all' ? 'The next idea belongs here.' : activeGroup + ' is ready for its first project.', 'No projects have been published' + (activeGroup === 'all' ? ' yet.' : ' for this group yet.') + ' When the teaching team reviews your listing, your work will appear here with links to its source and submission version.', 'Be part of the collection', '#publish'));
+    } else list.append(empty(activeGroup === 'all' ? 'The next idea belongs here.' : activeGroup + ' is ready for its first project.', 'No projects have been published for ' + catalog.session.label + (activeGroup === 'all' ? ' yet.' : ' in this group yet.') + ' When the teaching team reviews your listing, your work will appear here with links to its source and submission version.', 'Be part of the collection', '#publish'));
   }
   for (const p of records) {
     const article = node('article', undefined, 'project');
@@ -63,7 +63,10 @@ async function load() {
     const response = await fetch('data/catalog.json');
     if (!response.ok) throw new Error('Catalog request failed');
     catalog = await response.json();
-    if (!Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
+    if (!catalog.session?.id || !catalog.session?.label || !Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
+    el('gallery-title').textContent = 'Project gallery — ' + catalog.session.label;
+    el('session-description').textContent = 'Projects by the ' + catalog.session.label + ' class · G01–G15.';
+    el('session-team').replaceWith(Object.assign(link(catalog.session.label + ' class team on GitHub', catalog.session.team_url), { id: 'session-team' }));
     if (!catalog.groups.includes(activeGroup)) activeGroup = 'all';
     el('group-filters').replaceChildren();
     for (const group of ['all', ...catalog.groups]) {
@@ -73,8 +76,9 @@ async function load() {
     el('search').disabled = false;
     renderProjects();
     const students = el('student-list'); students.replaceChildren();
-    if (!catalog.students.length) students.append(node('p', 'The portfolio directory is open for submissions. Publish your personal website, then send a listing for instructor or TA review.', 'portfolio-empty'));
-    for (const s of catalog.students) {
+    const sessionStudents = catalog.students.filter(s => s.session === catalog.session.id);
+    if (!sessionStudents.length) students.append(node('p', 'The ' + catalog.session.label + ' portfolio directory is open for submissions. Publish your personal website, then send a listing for instructor or TA review.', 'portfolio-empty'));
+    for (const s of sessionStudents) {
       const article = node('article', undefined, 'student'); article.append(node('h3', s.name));
       const links = node('div', undefined, 'student-links'); links.append(link('Visit portfolio', s.website), link('GitHub', s.github)); article.append(links); students.append(article);
     }

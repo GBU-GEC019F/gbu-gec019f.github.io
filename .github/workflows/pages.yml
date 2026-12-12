@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Check session validation and historical records
+        run: python3 scripts/test_sessions.py
       - name: Validate and build public listings
         run: python3 scripts/build.py
       - uses: actions/upload-pages-artifact@v4
