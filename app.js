@@ -60,7 +60,7 @@ function renderProjects(syncURL = true) {
 }
 async function load() {
   try {
-    const response = await fetch('data/catalog.json');
+    const response = await fetch('data/catalog.json?v=fall-2026', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Catalog request failed');
     catalog = await response.json();
     if (!catalog.session?.id || !catalog.session?.label || !Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
