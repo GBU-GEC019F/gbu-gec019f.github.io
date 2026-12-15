@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打字道場 · Typing Dojo — 英文實體鍵盤打字練習</title>
+<meta name="description" content="面向桌上型與筆記型電腦的英文打字練習：引導式課程、衝刺模式、智慧弱鍵練習，即時顯示 WPM 與準確率。">
+<style>/* 打字道場 — 樣式表
+   目標：桌上型／筆記型電腦、實體鍵盤、高對比、長時間練習不易疲勞。 */
+
+:root{
+  --bg:#0e1420;
+  --bg-soft:#151d2c;
+  --panel:#171f30;
+  --panel-2:#1d2739;
+  --line:#2a3550;
+  --ink:#eef3ff;
+  --ink-dim:#a7b4cc;
+  --ink-faint:#7c8aa5;
+  --accent:#5ad1ff;
+  --accent-2:#8b7bff;
+  --ok:#57e08f;
+  --bad:#ff6b81;
+  --warn:#ffc857;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+/* 作者樣式（例如 .keyboard{display:flex}）會蓋過瀏覽器預設的 [hidden]，
+   因此明確定義一次，確保 JS 用 hidden 切換面板時真的會隱藏。 */
+[hidden]{display:none !important}
+body{
+  background:radial-gradient(1200px 600px at 15% -10%,#1b2a44 0%,var(--bg) 55%) fixed;
+  color:var(--ink);
+  font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* ---------- 頂部 ---------- */
+.topbar{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  padding:18px clamp(16px,4vw,44px);
+  border-bottom:1px solid var(--line);
+  background:rgba(14,20,32,.72);backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{
+  display:grid;place-items:center;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#08111f;
+  font-size:24px;font-weight:800;
+}
+.brand h1{margin:0;font-size:22px;letter-spacing:.5px}
+.tag{margin:0;color:var(--ink-faint);font-size:13px}
+.tabs{display:flex;gap:8px}
+.tab{
+  background:transparent;color:var(--ink-dim);border:1px solid transparent;
+  padding:9px 16px;border-radius:999px;font-size:15px;cursor:pointer;
+}
+.tab:hover{color:var(--ink);background:var(--panel-2)}
+.tab.is-active{background:var(--panel-2);border-color:var(--line);color:var(--ink);font-weight:700}
+
+.notice{
+  margin:16px 0 0;padding:12px 16px;border-radius:var(--radius);
+  background:rgba(90,209,255,.12);border:1px solid rgba(90,209,255,.5);color:#cfeeff;font-weight:700;
+}
+.btn.pulse{animation:pulse 0.45s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(90,209,255,.25)}}
+
+.banner{
+  margin:16px clamp(16px,4vw,44px) 0;padding:14px 18px;border-radius:var(--radius);
+  background:rgba(255,200,87,.12);border:1px solid rgba(255,200,87,.45);color:#ffe6ad;
+}
+
+/* ---------- 版面 ---------- */
+main{padding:22px clamp(16px,4vw,44px) 40px;max-width:1180px;margin:0 auto}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:clamp(16px,2.6vw,28px);margin-bottom:22px;
+}
+.panel-title{margin:0 0 16px;font-size:20px}
+.sub-title{margin:22px 0 10px;font-size:16px;color:var(--accent)}
+.muted{color:var(--ink-faint)}
+.hint{color:var(--ink-faint);font-size:14px}
+
+/* ---------- 模式選擇 ---------- */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mode{
+  text-align:left;cursor:pointer;padding:16px;border-radius:var(--radius);
+  background:var(--panel-2);border:1px solid var(--line);color:var(--ink);
+}
+.mode:hover{border-color:#3d4c72}
+.mode.is-active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.mode-name{display:block;font-weight:800;font-size:17px;margin-bottom:4px}
+.mode-desc{display:block;color:var(--ink-faint);font-size:13px;line-height:1.5}
+
+.subpanel{margin-top:18px;padding-top:6px;border-top:1px dashed var(--line)}
+
+/* ---------- 課程清單 ---------- */
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lesson-item{
+  display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+  padding:12px 14px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);
+}
+.lesson-item:hover{border-color:#3d4c72}
+.lesson-item.is-active{border-color:var(--accent-2);box-shadow:0 0 0 1px var(--accent-2) inset}
+.lesson-idx{
+  font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800;min-width:26px;
+}
+.lesson-title{font-weight:700}
+.lesson-desc{color:var(--ink-faint);font-size:13px}
+.lesson-keys{color:var(--ink-dim);font-family:var(--mono);font-size:12px}
+
+/* ---------- 選項 ---------- */
+.options{display:flex;flex-wrap:wrap;gap:14px 24px;margin:20px 0 6px}
+.opt{display:flex;gap:8px;align-items:center;color:var(--ink-dim);font-size:15px;cursor:pointer}
+.opt input{width:17px;height:17px;accent-color:var(--accent)}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+
+/* ---------- 按鈕 ---------- */
+.btn{
+  cursor:pointer;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:700;
+  background:var(--panel-2);color:var(--ink);border:1px solid var(--line);
+}
+.btn:hover{border-color:#45557e}
+.btn-primary{background:linear-gradient(140deg,var(--accent),var(--accent-2));color:#08111f;border:none}
+.btn-lg{padding:14px 26px;font-size:17px}
+.btn-danger{background:transparent;border-color:rgba(255,107,129,.5);color:var(--bad)}
+.chips{display:flex;gap:10px}
+.chip{
+  cursor:pointer;padding:9px 16px;border-radius:999px;background:var(--panel-2);
+  border:1px solid var(--line);color:var(--ink-dim);font-weight:700;
+}
+.chip.is-active{border-color:var(--accent);color:var(--ink)}
+
+/* ---------- 打字區 ---------- */
+.typing-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.lesson-name{margin:0;font-size:18px;font-weight:800}
+.finger-hint{margin:4px 0 0;color:var(--accent);font-size:15px;min-height:24px}
+.head-actions{display:flex;gap:8px}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 6px}
+.stat{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+}
+.stat-label{display:block;color:var(--ink-faint);font-size:12px}
+.stat-value{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat-main{background:linear-gradient(140deg,rgba(90,209,255,.16),rgba(139,123,255,.16));border-color:#3a4a76}
+.stat-main .stat-value{color:var(--accent);font-size:30px}
+
+/* ---------- 連擊 ---------- */
+.combo-wrap{display:flex;align-items:center;gap:14px;margin:14px 0 6px;position:relative}
+.combo{display:flex;align-items:baseline;gap:7px;min-width:96px}
+.combo-label{color:var(--ink-faint);font-size:13px}
+.combo-value{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.combo-bar{flex:1;height:8px;background:var(--panel-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.combo-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--accent));transition:width .12s linear}
+.combo-flash{
+  position:absolute;right:0;top:-6px;font-weight:800;color:var(--warn);opacity:0;
+  transition:opacity .25s ease;
+}
+.combo-flash.show{opacity:1}
+
+/* ---------- 文本 ---------- */
+.text-display{
+  font-family:var(--mono);font-size:27px;line-height:1.85;letter-spacing:.6px;
+  background:#0b1220;border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:14px 0 18px;
+  height:194px;              /* 固定三行；載入後由 JS 依實際字級重算（3 × 行高 + 內距） */
+  overflow-y:auto;overflow-x:hidden;
+  white-space:pre-wrap;word-break:break-word;cursor:text;
+  position:relative; /* 讓字元的 offsetTop 以本區為基準，整行捲動才準確 */
+  scrollbar-width:thin;
+}
+.text-display:focus{outline:2px solid var(--accent);outline-offset:2px}
+.ch{position:relative;border-radius:3px}
+.ch.pending{color:#8794ad}
+.ch.correct{color:var(--ok)}
+.ch.wrong{color:#0b1220;background:var(--bad);border-radius:3px}
+.ch.current{
+  color:#08111f;background:var(--accent);border-radius:3px;
+  box-shadow:0 0 0 2px rgba(90,209,255,.35);
+  animation:caret 1s steps(1,end) infinite;
+}
+@keyframes caret{50%{box-shadow:0 0 0 2px rgba(90,209,255,.05)}}
+.ch.space.wrong{background:var(--bad)}
+.ch.newline::after{content:"↵";color:var(--ink-faint)}
+
+/* ---------- 虛擬鍵盤 ---------- */
+.keyboard{
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+  padding:16px;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;
+}
+.krow{display:flex;gap:8px}
+.key{
+  display:grid;place-items:center;min-width:52px;height:52px;padding:0 10px;
+  border-radius:10px;background:#0f1727;border:1px solid #2c3a58;color:var(--ink-dim);
+  font-family:var(--mono);font-size:15px;
+}
+.key.wide-15{min-width:78px}
+.key.wide-2{min-width:104px}
+.key.wide-space{min-width:420px}
+.key.next-soft{
+  background:#1d3b52;color:var(--accent);border-color:#3f6d8f;font-weight:700;
+}
+.key.next{
+  background:var(--accent);color:#08111f;border-color:#bfeeff;font-weight:800;
+  transform:translateY(-1px);
+}
+.k-lp{box-shadow:inset 0 -4px 0 #ff6b81}
+.k-lr{box-shadow:inset 0 -4px 0 #ffa14a}
+.k-lm{box-shadow:inset 0 -4px 0 #ffd93d}
+.k-li{box-shadow:inset 0 -4px 0 #57e08f}
+.k-ri{box-shadow:inset 0 -4px 0 #4ad6d6}
+.k-rm{box-shadow:inset 0 -4px 0 #5ad1ff}
+.k-rr{box-shadow:inset 0 -4px 0 #8b7bff}
+.k-rp{box-shadow:inset 0 -4px 0 #d98bff}
+.k-th{box-shadow:inset 0 -4px 0 #b9c4d8}
+
+.kbd-legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink-faint);font-size:13px;margin:12px 2px 0}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+.lg-lp{background:#ff6b81}.lg-lr{background:#ffa14a}.lg-lm{background:#ffd93d}.lg-li{background:#57e08f}
+.lg-ri{background:#4ad6d6}.lg-rm{background:#5ad1ff}.lg-rr{background:#8b7bff}.lg-rp{background:#d98bff}
+.lg-th{background:#b9c4d8}
+
+/* ---------- 結果 ---------- */
+.results-grid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.big-stat{
+  background:linear-gradient(140deg,rgba(90,209,255,.16),rgba(139,123,255,.16));
+  border:1px solid #3a4a76;border-radius:16px;padding:20px;text-align:center;
+}
+.big-label{display:block;color:var(--ink-dim);font-size:14px;letter-spacing:2px}
+.big-value{display:block;font-size:64px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+.big-note{display:block;color:var(--ink-faint);font-size:13px;margin-top:6px}
+.result-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fact{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact span{display:block;color:var(--ink-faint);font-size:12px}
+.fact b{font-size:22px;font-variant-numeric:tabular-nums}
+.calc-box{margin-top:20px;background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.calc-steps{margin:0;padding-left:22px;font-family:var(--mono);font-size:15px;color:var(--ink-dim)}
+.calc-steps li{margin:6px 0}
+.calc-steps b{color:var(--accent)}
+
+/* ---------- 說明 ---------- */
+.prose{max-width:none}
+.prose p{margin:10px 0}
+.formula{
+  font-family:var(--mono);font-size:19px;color:var(--ink);background:#0b1220;
+  border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;
+}
+.prose code{font-family:var(--mono);background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.prose ul{margin:10px 0;padding-left:22px}
+.prose li{margin:7px 0}
+.calc-tool{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+.calc-tool label{display:flex;gap:8px;align-items:center;color:var(--ink-dim)}
+.calc-tool input{
+  width:110px;padding:9px 12px;border-radius:10px;background:#0b1220;color:var(--ink);
+  border:1px solid var(--line);font-family:var(--mono);font-size:16px;
+}
+.calc-out{font-family:var(--mono);font-size:18px}
+.calc-out b{color:var(--accent);font-size:24px}
+
+/* ---------- 表格 ---------- */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}
+.table{width:100%;border-collapse:collapse;min-width:680px}
+.table th,.table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+.table th{background:var(--panel-2);color:var(--ink-dim);font-weight:700;font-size:13px;letter-spacing:.4px}
+.table td{font-variant-numeric:tabular-nums}
+.table tr:last-child td{border-bottom:none}
+.best-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.best-list li{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px}
+.best-list b{color:var(--accent)}
+
+.footer{
+  border-top:1px solid var(--line);padding:20px clamp(16px,4vw,44px);text-align:center;
+  color:var(--ink-faint);font-size:13px;
+}
+.footer p{margin:4px 0}
+
+/* ---------- 窄螢幕（仍以電腦為主，僅作優雅降級） ---------- */
+@media (max-width:1000px){
+  .modes{grid-template-columns:1fr}
+  .lesson-list{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .results-grid{grid-template-columns:1fr}
+  .result-facts{grid-template-columns:repeat(2,1fr)}
+  .key{min-width:40px;height:46px;font-size:13px}
+  .key.wide-space{min-width:220px}
+  .text-display{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⌨</span>
+    <div>
+      <h1>打字道場</h1>
+      <p class="tag">英文打字練習 · 需要實體鍵盤</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="主選單">
+    <button class="tab is-active" data-view="practice" role="tab" aria-selected="true">練習</button>
+    <button class="tab" data-view="guide" role="tab" aria-selected="false">說明與計分</button>
+    <button class="tab" data-view="history" role="tab" aria-selected="false">我的紀錄</button>
+  </nav>
+</header>
+
+<div id="device-warning" class="banner" hidden>
+  <strong>偵測到觸控裝置。</strong>
+  本應用是為<strong>桌上型或筆記型電腦的實體鍵盤</strong>設計的：手機與平板沒有實體按鍵，無法產生本應用需要的鍵盤事件，因此無法練習。
+  請改用電腦開啟本頁面；頁面本身仍可正常瀏覽。
+</div>
+
+<div id="focus-warning" class="banner" hidden>
+  <strong>視窗沒有取得鍵盤焦點。</strong>請先用滑鼠點一下本頁面（或按一下練習區），再開始打字。
+</div>
+
+<main>
+  <!-- ================= 練習 ================= -->
+  <section id="view-practice" class="view">
+
+    <!-- 設定面板 -->
+    <div id="setup-panel" class="panel">
+      <h2 class="panel-title">選擇練習方式</h2>
+      <div class="modes" role="radiogroup" aria-label="練習模式">
+        <button class="mode is-active" data-mode="lesson" role="radio" aria-checked="true">
+          <span class="mode-name">課程模式</span>
+          <span class="mode-desc">由基準鍵到句子，七課循序漸進</span>
+        </button>
+        <button class="mode" data-mode="sprint" role="radio" aria-checked="false">
+          <span class="mode-name">衝刺模式</span>
+          <span class="mode-desc">限時計分，測出目前最快速度</span>
+        </button>
+        <button class="mode" data-mode="adaptive" role="radio" aria-checked="false">
+          <span class="mode-name">智慧弱鍵練習</span>
+          <span class="mode-desc">依你常打錯的鍵自動出題</span>
+        </button>
+      </div>
+
+      <div id="lesson-picker" class="subpanel">
+        <h3 class="sub-title">課程清單</h3>
+        <ul id="lesson-list" class="lesson-list"></ul>
+      </div>
+
+      <div id="sprint-picker" class="subpanel" hidden>
+        <h3 class="sub-title">衝刺時間</h3>
+        <div class="chips" role="radiogroup" aria-label="衝刺時間">
+          <button class="chip is-active" data-sprint="30" role="radio" aria-checked="true">30 秒</button>
+          <button class="chip" data-sprint="60" role="radio" aria-checked="false">60 秒</button>
+          <button class="chip" data-sprint="120" role="radio" aria-checked="false">120 秒</button>
+        </div>
+      </div>
+
+      <div id="adaptive-picker" class="subpanel" hidden>
+        <h3 class="sub-title">弱鍵練習</h3>
+        <p id="adaptive-summary" class="muted">尚無錯誤紀錄，第一次會先做基準鍵暖身。</p>
+      </div>
+
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="opt-keyboard" checked> 顯示虛擬鍵盤與指法顏色</label>
+        <label class="opt"><input type="checkbox" id="opt-finger" checked> 顯示下一個字元的手指提示</label>
+        <label class="opt"><input type="checkbox" id="opt-backspace" checked> 允許退格鍵修正</label>
+        <label class="opt"><input type="checkbox" id="opt-live" checked> 顯示即時 WPM</label>
+      </div>
+
+      <p id="start-hint" class="notice" hidden>請先按下面的「開始練習」載入文本，載入後才能打字。</p>
+
+      <div class="row-actions">
+        <button id="start-btn" class="btn btn-primary btn-lg">開始練習</button>
+        <span class="hint">按下滑鼠後即可直接打字；開始輸入第一個字元時才計時。</span>
+      </div>
+    </div>
+
+    <!-- 打字面板 -->
+    <div id="typing-panel" class="panel" hidden>
+      <div class="typing-head">
+        <div>
+          <p id="lesson-name" class="lesson-name">—</p>
+          <p id="finger-hint" class="finger-hint">—</p>
+        </div>
+        <div class="head-actions">
+          <button id="restart-btn" class="btn">重新開始</button>
+          <button id="quit-btn" class="btn">回到選單</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat stat-main">
+          <span class="stat-label">WPM（依作業定義）</span>
+          <span class="stat-value" id="stat-wpm">0.0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">準確率</span>
+          <span class="stat-value" id="stat-acc">100%</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">錯誤次數</span>
+          <span class="stat-value" id="stat-err">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="stat-clock-label">經過時間</span>
+          <span class="stat-value" id="stat-clock">0.0s</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">進度</span>
+          <span class="stat-value" id="stat-prog">0%</span>
+        </div>
+      </div>
+
+      <div class="combo-wrap" aria-hidden="true">
+        <div class="combo">
+          <span class="combo-label">連擊</span>
+          <span id="combo-value" class="combo-value">0</span>
+        </div>
+        <div class="combo-bar"><div id="combo-fill" class="combo-fill"></div></div>
+        <div id="combo-flash" class="combo-flash"></div>
+      </div>
+
+      <div id="text-display" class="text-display" tabindex="0" role="application"
+           aria-label="練習文本，請用實體鍵盤輸入">按「開始練習」以載入文本。</div>
+
+      <div id="keyboard" class="keyboard" aria-hidden="true"></div>
+      <p class="kbd-legend" id="kbd-legend">
+        <span class="lg lg-lp"></span>左手小指
+        <span class="lg lg-lr"></span>左手無名指
+        <span class="lg lg-lm"></span>左手中指
+        <span class="lg lg-li"></span>左手食指
+        <span class="lg lg-ri"></span>右手食指
+        <span class="lg lg-rm"></span>右手中指
+        <span class="lg lg-rr"></span>右手無名指
+        <span class="lg lg-rp"></span>右手小指
+        <span class="lg lg-th"></span>拇指（空白鍵）
+      </p>
+    </div>
+
+    <!-- 結果面板 -->
+    <div id="results-panel" class="panel" hidden>
+      <h2 id="results-title" class="panel-title">練習完成</h2>
+      <div class="results-grid">
+        <div class="big-stat">
+          <span class="big-label">WPM</span>
+          <span id="res-wpm" class="big-value">0.0</span>
+          <span class="big-note">＝（正確字元 ÷ 5）÷ 分鐘</span>
+        </div>
+        <div class="result-facts">
+          <div class="fact"><span>正確字元</span><b id="res-correct">0</b></div>
+          <div class="fact"><span>總按鍵數</span><b id="res-strokes">0</b></div>
+          <div class="fact"><span>錯誤次數</span><b id="res-err">0</b></div>
+          <div class="fact"><span>準確率</span><b id="res-acc">0%</b></div>
+          <div class="fact"><span>經過時間</span><b id="res-time">0.0 秒</b></div>
+          <div class="fact"><span>原始 WPM（含錯誤）</span><b id="res-raw">0.0</b></div>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3 class="sub-title">這次的計算過程</h3>
+        <ol id="res-calc" class="calc-steps"></ol>
+      </div>
+
+      <p id="res-best" class="muted"></p>
+      <div class="row-actions">
+        <button id="again-btn" class="btn btn-primary">再練一次</button>
+        <button id="next-btn" class="btn">下一課</button>
+        <button id="back-btn" class="btn">回到選單</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 說明與計分 ================= -->
+  <section id="view-guide" class="view" hidden>
+    <div class="panel prose">
+      <h2 class="panel-title">WPM 是怎麼算的？</h2>
+      <p>本應用採用本次作業規定的公式：</p>
+      <p class="formula">WPM ＝（正確輸入的英文字元數 ÷ 5）÷ 經過的分鐘數</p>
+      <ul>
+        <li><b>只計正確</b>的字元：打錯的字元不列入分子。</li>
+        <li><b>空格與標點都算</b>一個字元，只要打對就計入。</li>
+        <li>除以 <b>5</b>，是因為英文單字的平均長度約為 5 個字元（含其後的空格），這是打字速度的通用慣例。</li>
+        <li>分母是<b>實際經過的時間</b>，不是文本長度；開始輸入第一個字元時才開始計時。</li>
+        <li>本應用另外顯示<b>原始 WPM</b>（所有輸入字元 ÷ 5 ÷ 分鐘）與<b>準確率</b>（正確字元 ÷ 總按鍵數），方便你判斷「快但不準」或「準但慢」。</li>
+      </ul>
+
+      <h3 class="sub-title">自己驗算一次（作業範例）</h3>
+      <p class="muted">作業的檢查範例是：60 秒內正確輸入 150 個字元，應該得到 30 WPM。你可以改數字試算。</p>
+      <div class="calc-tool">
+        <label>正確字元數 <input type="number" id="calc-chars" value="150" min="0" step="1"></label>
+        <label>經過秒數 <input type="number" id="calc-seconds" value="60" min="1" step="1"></label>
+        <div class="calc-out">WPM ＝ <b id="calc-result">30.0</b></div>
+      </div>
+      <p id="calc-trace" class="muted"></p>
+
+      <h3 class="sub-title">指法與姿勢</h3>
+      <ul>
+        <li><b>基準列（home row）</b>：左手 <code>a s d f</code>、右手 <code>j k l ;</code>。食指放在 <code>f</code> 與 <code>j</code> 的凸點上，打完任何鍵都要回到基準列。</li>
+        <li>每一根手指負責固定的幾個鍵（見練習畫面的鍵盤顏色）；<b>不要用同一根手指橫跨整排</b>。</li>
+        <li>拇指只負責<b>空白鍵</b>。</li>
+        <li>手腕放鬆、手肘約 90 度，螢幕頂端與眼睛同高。</li>
+        <li><b>不要看鍵盤。</b>打錯就讓它錯，先求準確，速度會自己跟上。</li>
+      </ul>
+
+      <h3 class="sub-title">練習建議</h3>
+      <ul>
+        <li>每次 5–10 分鐘、每天數次，比一次練一小時有效。</li>
+        <li>先用「課程模式」把七課走完，再用「衝刺模式」測速度。</li>
+        <li>「智慧弱鍵練習」會讀取你的錯誤紀錄，針對常錯的鍵出題；錯誤紀錄越多，題目越貼近你的弱點。</li>
+      </ul>
+
+      <h3 class="sub-title">常見問題</h3>
+      <ul>
+        <li><b>按鍵沒反應？</b>請確認視窗在作用中（點一下練習文本），並使用電腦的實體鍵盤。</li>
+        <li><b>可以用手機嗎？</b>不行。手機與平板沒有實體鍵盤，無法產生本應用需要的鍵盤輸入事件。</li>
+        <li><b>需要安裝或連線嗎？</b>不需要。本應用是純靜態網頁，離線也能使用，紀錄存在你自己的瀏覽器裡。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 紀錄 ================= -->
+  <section id="view-history" class="view" hidden>
+    <div class="panel">
+      <h2 class="panel-title">我的紀錄</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>時間</th><th>模式</th><th>課程／內容</th><th>WPM</th><th>準確率</th><th>錯誤</th><th>秒數</th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p id="history-empty" class="muted">還沒有紀錄。完成一次練習後就會出現在這裡。</p>
+      <h3 class="sub-title">各課程最佳 WPM</h3>
+      <ul id="best-list" class="best-list"></ul>
+      <div class="row-actions">
+        <button id="clear-history" class="btn btn-danger">清除所有紀錄</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>打字道場 · 純靜態網頁，可直接部署 · 練習文本為英文，介面為繁體中文</p>
+  <p class="muted">本應用測量打字速度的方式為作業規定：WPM ＝（正確字元 ÷ 5）÷ 分鐘。</p>
+</footer>
+
+<script>/* 打字道場 (Typing Dojo) — 應用邏輯
+ *
+ * 計分完全依本次作業定義：
+ *   WPM ＝（正確輸入的英文字元數 ÷ 5）÷ 經過的分鐘數
+ *   正確的空格與標點各算 1 個字元。
+ * 另外提供 原始 WPM 與 準確率 供使用者判斷成績。
+ *
+ * 純計算函式集中在檔尾 module.exports，可用 node 直接測試：
+ *   node -e "const m=require('./app.js'); console.log(m.computeWpm(150,60000))"  → 30
+ */
+'use strict';
+
+/* ============================ 資料 ============================ */
+
+const LESSONS = [
+  {
+    id: 1,
+    title: '第一課 · 基準列',
+    desc: '左手 a s d f、右手 j k l ;，先把手指放對位置。',
+    keys: 'a s d f j k l ;',
+    text: 'asdf jkl; asdf jkl; ask dad; a lad; fall; glass; salad; flask; alas; half; lads; sad lad;'
+  },
+  {
+    id: 2,
+    title: '第二課 · 上排',
+    desc: '左右食指往上伸，打完立刻回到基準列。',
+    keys: 'q w e r t y u i o p',
+    text: 'quiet type write power report upper require pretty true your point your quiet report;'
+  },
+  {
+    id: 3,
+    title: '第三課 · 下排',
+    desc: '手指往下彎，注意小指與無名指不要亂跑。',
+    keys: 'z x c v b n m , . /',
+    text: 'zebra mix cave move zoom next comma van brown exam; cave, move, zone, box, comic;'
+  },
+  {
+    id: 4,
+    title: '第四課 · 常用單詞',
+    desc: '英文最常見的功能詞，練成反射動作。',
+    keys: '綜合',
+    text: 'the and that have with this from they will one all would there their what about which when make like time just know take'
+  },
+  {
+    id: 5,
+    title: '第五課 · 標點與大小寫',
+    desc: '逗號、句號、問號、驚嘆號與大寫字母；標點打對也會計入 WPM。',
+    keys: ', . ? ! \' : Shift',
+    text: "Hello, world! Can you type this? Yes, I can. It's easy: practice, practice, practice."
+  },
+  {
+    id: 6,
+    title: '第六課 · 數字與符號',
+    desc: '數字列由左右手分攤，不要整排都用同一根手指。',
+    keys: '1 2 3 4 5 6 7 8 9 0 , .',
+    text: 'In 2027, 128 students joined 3 clubs and typed 45 words per minute.'
+  },
+  {
+    id: 7,
+    title: '第七課 · 句子練習',
+    desc: '用完整句子練習節奏，開始追求穩定而非爆速。',
+    keys: '綜合',
+    text: 'Small steps every day make fast typing. Keep your fingers on the home row, look at the screen, and let accuracy come first.'
+  }
+];
+
+const SPRINT_WORDS = ('the of and to in that it is was for on are as with his they at be this have from one had by word but not what all ' +
+  'were we when your can said there use an each which she do how their if will up other about out many then them these so some her would ' +
+  'make like time just know take people into year good could see him two more very what than first been its who now find long down day did ' +
+  'get come made may part over new sound take only little work know place year live me back give most very after thing our just name good ' +
+  'sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around ' +
+  'form three small set put end does another well large must big even such because turn here why ask went men read need land different home ' +
+  'us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn ' +
+  'should America world every near add food between own below country plant last school father keep tree never start city earth eye light ' +
+  'thought head under story saw left few while along might close something seem next hard open example begin life always those both paper ' +
+  'together got group often run important until children side feel mountain cut young talk soon list song being leave family music type ' +
+  'keyboard practice speed accuracy finger home row screen focus steady rhythm progress daily habit build skill').split(/\s+/);
+
+/* 鍵盤：code → 標籤（未按 Shift）、Shift 後標籤、負責手指、寬度 */
+const KEY_ROWS = [
+  [
+    { code: 'Backquote', label: '`', shift: '~', finger: 'lp' },
+    { code: 'Digit1', label: '1', shift: '!', finger: 'lp' },
+    { code: 'Digit2', label: '2', shift: '@', finger: 'lr' },
+    { code: 'Digit3', label: '3', shift: '#', finger: 'lm' },
+    { code: 'Digit4', label: '4', shift: '$', finger: 'li' },
+    { code: 'Digit5', label: '5', shift: '%', finger: 'li' },
+    { code: 'Digit6', label: '6', shift: '^', finger: 'ri' },
+    { code: 'Digit7', label: '7', shift: '&', finger: 'ri' },
+    { code: 'Digit8', label: '8', shift: '*', finger: 'rm' },
+    { code: 'Digit9', label: '9', shift: '(', finger: 'rr' },
+    { code: 'Digit0', label: '0', shift: ')', finger: 'rp' },
+    { code: 'Minus', label: '-', shift: '_', finger: 'rp' },
+    { code: 'Equal', label: '=', shift: '+', finger: 'rp' }
+  ],
+  [
+    { code: 'Tab', label: 'Tab', shift: 'Tab', finger: 'lp', cls: 'wide-15' },
+    { code: 'KeyQ', label: 'q', shift: 'Q', finger: 'lp' },
+    { code: 'KeyW', label: 'w', shift: 'W', finger: 'lr' },
+    { code: 'KeyE', label: 'e', shift: 'E', finger: 'lm' },
+    { code: 'KeyR', label: 'r', shift: 'R', finger: 'li' },
+    { code: 'KeyT', label: 't', shift: 'T', finger: 'li' },
+    { code: 'KeyY', label: 'y', shift: 'Y', finger: 'ri' },
+    { code: 'KeyU', label: 'u', shift: 'U', finger: 'ri' },
+    { code: 'KeyI', label: 'i', shift: 'I', finger: 'rm' },
+    { code: 'KeyO', label: 'o', shift: 'O', finger: 'rr' },
+    { code: 'KeyP', label: 'p', shift: 'P', finger: 'rp' },
+    { code: 'BracketLeft', label: '[', shift: '{', finger: 'rp' },
+    { code: 'BracketRight', label: ']', shift: '}', finger: 'rp' },
+    { code: 'Backslash', label: '\\', shift: '|', finger: 'rp', cls: 'wide-15' }
+  ],
+  [
+    { code: 'CapsLock', label: 'Caps', shift: 'Caps', finger: 'lp', cls: 'wide-15' },
+    { code: 'KeyA', label: 'a', shift: 'A', finger: 'lp' },
+    { code: 'KeyS', label: 's', shift: 'S', finger: 'lr' },
+    { code: 'KeyD', label: 'd', shift: 'D', finger: 'lm' },
+    { code: 'KeyF', label: 'f', shift: 'F', finger: 'li' },
+    { code: 'KeyG', label: 'g', shift: 'G', finger: 'li' },
+    { code: 'KeyH', label: 'h', shift: 'H', finger: 'ri' },
+    { code: 'KeyJ', label: 'j', shift: 'J', finger: 'ri' },
+    { code: 'KeyK', label: 'k', shift: 'K', finger: 'rm' },
+    { code: 'KeyL', label: 'l', shift: 'L', finger: 'rr' },
+    { code: 'Semicolon', label: ';', shift: ':', finger: 'rp' },
+    { code: 'Quote', label: "'", shift: '"', finger: 'rp' },
+    { code: 'Enter', label: 'Enter', shift: 'Enter', finger: 'rp', cls: 'wide-2' }
+  ],
+  [
+    { code: 'ShiftLeft', label: 'Shift', shift: 'Shift', finger: 'lp', cls: 'wide-2' },
+    { code: 'KeyZ', label: 'z', shift: 'Z', finger: 'lp' },
+    { code: 'KeyX', label: 'x', shift: 'X', finger: 'lr' },
+    { code: 'KeyC', label: 'c', shift: 'C', finger: 'lm' },
+    { code: 'KeyV', label: 'v', shift: 'V', finger: 'li' },
+    { code: 'KeyB', label: 'b', shift: 'B', finger: 'li' },
+    { code: 'KeyN', label: 'n', shift: 'N', finger: 'ri' },
+    { code: 'KeyM', label: 'm', shift: 'M', finger: 'ri' },
+    { code: 'Comma', label: ',', shift: '<', finger: 'rm' },
+    { code: 'Period', label: '.', shift: '>', finger: 'rr' },
+    { code: 'Slash', label: '/', shift: '?', finger: 'rp' },
+    { code: 'ShiftRight', label: 'Shift', shift: 'Shift', finger: 'rp', cls: 'wide-2' }
+  ],
+  [
+    { code: 'Space', label: '空白鍵（拇指）', shift: '空白鍵（拇指）', finger: 'th', cls: 'wide-space' }
+  ]
+];
+
+const FINGER_NAMES = {
+  lp: '左手小指', lr: '左手無名指', lm: '左手中指', li: '左手食指',
+  ri: '右手食指', rm: '右手中指', rr: '右手無名指', rp: '右手小指',
+  th: '拇指'
+};
+const HOME_KEYS = ['a', 's', 'd', 'f', 'j', 'k', 'l', ';'];
+
+/* ====================== 純函式（可測試） ====================== */
+
+/** 作業定義：WPM ＝（正確字元 ÷ 5）÷ 分鐘 */
+function computeWpm(correctChars, elapsedMs) {
+  const minutes = elapsedMs / 60000;
+  if (!(minutes > 0) || !(correctChars > 0)) return 0;
+  return (correctChars / 5) / minutes;
+}
+
+/** 原始 WPM：所有輸入字元（含錯誤）÷ 5 ÷ 分鐘 —— 僅供參考，非作業定義 */
+function computeRawWpm(totalChars, elapsedMs) {
+  const minutes = elapsedMs / 60000;
+  if (!(minutes > 0) || !(totalChars > 0)) return 0;
+  return (totalChars / 5) / minutes;
+}
+
+/** 準確率 ＝ 正確字元 ÷ 總按鍵數 */
+function computeAccuracy(correctChars, totalStrokes) {
+  if (!(totalStrokes > 0)) return 0;
+  return Math.max(0, Math.min(1, correctChars / totalStrokes));
+}
+
+/** 簡單可重現的隨機數（給測試用；未提供時用 Math.random） */
+function makeRng(seed) {
+  let s = (seed >>> 0) || 1;
+  return function () {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+/**
+ * 依錯誤紀錄建立弱鍵練習文本。
+ * @param {Object} charErrors 例：{ a: 5, ';': 2 }
+ * @param {string[]} wordPool 真實單詞池
+ * @param {Function} rng 0–1 亂數函式
+ * @returns {{text:string, weakKeys:string[], usedFallback:boolean}}
+ */
+function buildAdaptiveDrill(charErrors, wordPool, rng) {
+  const rand = rng || Math.random;
+  const ranked = Object.keys(charErrors || {})
+    .filter(function (c) { return /^[a-z;,.\/'\-]$/.test(c); })
+    .sort(function (a, b) { return charErrors[b] - charErrors[a]; });
+
+  const weak = ranked.slice(0, 5);
+  const usedFallback = weak.length < 3;
+  const keys = usedFallback ? HOME_KEYS.slice() : weak;
+
+  const groups = [];
+  for (let i = 0; i < 12; i++) {
+    let g = '';
+    for (let j = 0; j < 4; j++) g += keys[Math.floor(rand() * keys.length)];
+    groups.push(g);
+  }
+
+  const pool = (wordPool || SPRINT_WORDS).filter(function (w) {
+    return keys.some(function (k) { return w.indexOf(k) !== -1; });
+  });
+  const words = [];
+  for (let i = 0; i < 18 && pool.length; i++) {
+    words.push(pool[Math.floor(rand() * pool.length)]);
+  }
+
+  const text = groups.join(' ') + ' ' + words.join(' ') + ' ' + keys.join(' ') + ' ' + groups.slice(0, 6).join(' ');
+  return { text: text, weakKeys: keys, usedFallback: usedFallback };
+}
+
+/** 產生衝刺模式的長文本（不會中途用完） */
+function buildSprintText(wordCount, rng) {
+  const rand = rng || Math.random;
+  const out = [];
+  for (let i = 0; i < (wordCount || 120); i++) {
+    out.push(SPRINT_WORDS[Math.floor(rand() * SPRINT_WORDS.length)]);
+  }
+  return out.join(' ');
+}
+
+/** 查單一字元要用哪個鍵、哪根手指（含 Shift 提示） */
+function keyInfoForChar(ch) {
+  for (let r = 0; r < KEY_ROWS.length; r++) {
+    for (let k = 0; k < KEY_ROWS[r].length; k++) {
+      const key = KEY_ROWS[r][k];
+      if (key.label === ch) return { key: key, shift: false };
+      if (key.shift === ch && key.shift !== key.label) return { key: key, shift: true };
+    }
+  }
+  return null;
+}
+
+/** 產生給使用者看的手指提示（繁體中文） */
+function fingerHintForChar(ch) {
+  if (ch === ' ') return { text: '下一個字元：空白鍵 — 用拇指（左手或右手都可以）', code: 'Space', shiftCode: null };
+  const info = keyInfoForChar(ch);
+  if (!info) return { text: '下一個字元：「' + ch + '」', code: null, shiftCode: null };
+
+  const finger = FINGER_NAMES[info.key.finger] || '對應手指';
+  const home = HOME_KEYS.indexOf(info.key.label) !== -1 ? '（基準鍵）' : '';
+  if (!info.shift) {
+    return {
+      text: '下一個字元：「' + ch + '」— 用' + finger + '按 ' + info.key.label + ' 鍵' + home,
+      code: info.key.code,
+      shiftCode: null
+    };
+  }
+  const shiftCode = info.key.finger.charAt(0) === 'l' ? 'ShiftRight' : 'ShiftLeft';
+  return {
+    text: '下一個字元：「' + ch + '」— 用' + (FINGER_NAMES[shiftCode === 'ShiftLeft' ? 'lp' : 'rp']) +
+      '按住 Shift，再用' + finger + '按 ' + info.key.label + ' 鍵',
+    code: info.key.code,
+    shiftCode: shiftCode
+  };
+}
+
+/* ====================== 儲存（含無 localStorage 的退路） ====================== */
+
+const STORE_KEY = 'typingDojo.v1';
+let memoryStore = null;
+
+function loadStore() {
+  if (memoryStore) return memoryStore;
+  let data = {};
+  try {
+    data = JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}') || {};
+  } catch (e) {
+    data = {};
+  }
+  memoryStore = {
+    history: Array.isArray(data.history) ? data.history : [],
+    best: data.best && typeof data.best === 'object' ? data.best : {},
+    charErrors: data.charErrors && typeof data.charErrors === 'object' ? data.charErrors : {},
+    options: data.options && typeof data.options === 'object' ? data.options : {}
+  };
+  return memoryStore;
+}
+
+function saveStore() {
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(memoryStore));
+  } catch (e) { /* 私密模式或 file:// 限制：只保留在記憶體中 */ }
+}
+
+/* ====================== 應用狀態 ====================== */
+
+const state = {
+  view: 'practice',
+  mode: 'lesson',
+  lessonId: 1,
+  sprintSeconds: 30,
+  text: '',
+  index: 0,
+  results: [],
+  errorStrokes: 0,
+  charStrokes: 0,
+  combo: 0,
+  bestCombo: 0,
+  started: false,
+  startedAt: 0,
+  finishedAt: 0,
+  finished: false,
+  timer: null,
+  label: '',
+  options: { keyboard: true, finger: true, backspace: true, live: true }
+};
+
+let el = {};
+let spans = [];
+let lastLineTop = -1;   // 目前顯示的是第幾行（以行首位移代表）
+let lineHeightPx = 50;  // 實際行高，載入文本後量測
+const VISIBLE_LINES = 3;
+let keyEls = {};
+
+/* ====================== DOM 初始化 ====================== */
+
+function $(id) { return document.getElementById(id); }
+
+function init() {
+  el = {
+    tabs: document.querySelectorAll('.tab'),
+    views: {
+      practice: $('view-practice'),
+      guide: $('view-guide'),
+      history: $('view-history')
+    },
+    deviceWarning: $('device-warning'),
+    focusWarning: $('focus-warning'),
+    startHint: $('start-hint'),
+    setupPanel: $('setup-panel'),
+    typingPanel: $('typing-panel'),
+    resultsPanel: $('results-panel'),
+    modes: document.querySelectorAll('.mode'),
+    lessonPicker: $('lesson-picker'),
+    sprintPicker: $('sprint-picker'),
+    adaptivePicker: $('adaptive-picker'),
+    adaptiveSummary: $('adaptive-summary'),
+    lessonList: $('lesson-list'),
+    chips: document.querySelectorAll('.chip'),
+    optKeyboard: $('opt-keyboard'),
+    optFinger: $('opt-finger'),
+    optBackspace: $('opt-backspace'),
+    optLive: $('opt-live'),
+    startBtn: $('start-btn'),
+    lessonName: $('lesson-name'),
+    fingerHint: $('finger-hint'),
+    restartBtn: $('restart-btn'),
+    quitBtn: $('quit-btn'),
+    statWpm: $('stat-wpm'),
+    statAcc: $('stat-acc'),
+    statErr: $('stat-err'),
+    statClock: $('stat-clock'),
+    statClockLabel: $('stat-clock-label'),
+    statProg: $('stat-prog'),
+    comboValue: $('combo-value'),
+    comboFill: $('combo-fill'),
+    comboFlash: $('combo-flash'),
+    textDisplay: $('text-display'),
+    keyboard: $('keyboard'),
+    kbdLegend: $('kbd-legend'),
+    resultsTitle: $('results-title'),
+    resWpm: $('res-wpm'),
+    resCorrect: $('res-correct'),
+    resStrokes: $('res-strokes'),
+    resErr: $('res-err'),
+    resAcc: $('res-acc'),
+    resTime: $('res-time'),
+    resRaw: $('res-raw'),
+    resCalc: $('res-calc'),
+    resBest: $('res-best'),
+    againBtn: $('again-btn'),
+    nextBtn: $('next-btn'),
+    backBtn: $('back-btn'),
+    historyBody: $('history-body'),
+    historyEmpty: $('history-empty'),
+    bestList: $('best-list'),
+    clearHistory: $('clear-history'),
+    calcChars: $('calc-chars'),
+    calcSeconds: $('calc-seconds'),
+    calcResult: $('calc-result'),
+    calcTrace: $('calc-trace')
+  };
+
+  const store = loadStore();
+  Object.keys(state.options).forEach(function (k) {
+    if (typeof store.options[k] === 'boolean') state.options[k] = store.options[k];
+  });
+  el.optKeyboard.checked = state.options.keyboard;
+  el.optFinger.checked = state.options.finger;
+  el.optBackspace.checked = state.options.backspace;
+  el.optLive.checked = state.options.live;
+
+  buildKeyboard();
+  renderLessonList();
+  bindEvents();
+  detectTouchOnlyDevice();
+  watchFocus();
+  watchResize();
+  refreshAdaptiveSummary();
+  renderHistory();
+  updateCalculator();
+  applyOptionVisibility();
+}
+
+function detectTouchOnlyDevice() {
+  let coarse = false, fine = false;
+  try {
+    coarse = window.matchMedia('(pointer: coarse)').matches;
+    fine = window.matchMedia('(pointer: fine)').matches;
+  } catch (e) { /* 舊瀏覽器忽略 */ }
+  if (coarse && !fine) el.deviceWarning.hidden = false;
+}
+
+/* 若視窗失去焦點（例如被 iframe 預覽或切到其他視窗），按鍵不會送到本頁面。 */
+function watchFocus() {
+  if (typeof window.addEventListener !== 'function') return;
+  window.addEventListener('blur', function () {
+    if (state.text && !state.finished) el.focusWarning.hidden = false;
+  });
+  window.addEventListener('focus', function () {
+    el.focusWarning.hidden = true;
+  });
+}
+
+/* 視窗大小改變 → 換行位置改變，需重新量測行高並重設三行視窗。 */
+function watchResize() {
+  if (typeof window.addEventListener !== 'function') return;
+  window.addEventListener('resize', function () {
+    if (!state.text) return;
+    measureLines();
+    lastLineTop = -1;
+    scrollToCurrent();
+  });
+}
+
+function buildKeyboard() {
+  el.keyboard.innerHTML = '';
+  KEY_ROWS.forEach(function (row) {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'krow';
+    row.forEach(function (key) {
+      const k = document.createElement('div');
+      k.className = 'key k-' + key.finger + (key.cls ? ' ' + key.cls : '');
+      k.textContent = key.code === 'Space' ? '空白鍵' : key.label;
+      k.dataset.code = key.code;
+      rowEl.appendChild(k);
+      keyEls[key.code] = k;
+    });
+    el.keyboard.appendChild(rowEl);
+  });
+}
+
+function renderLessonList() {
+  const store = loadStore();
+  el.lessonList.innerHTML = '';
+  LESSONS.forEach(function (lesson) {
+    const li = document.createElement('li');
+    li.className = 'lesson-item' + (lesson.id === state.lessonId ? ' is-active' : '');
+    li.dataset.lesson = String(lesson.id);
+    const best = store.best['lesson-' + lesson.id];
+    const bestTxt = best ? '　最佳 ' + best.toFixed(1) + ' WPM' : '';
+    li.innerHTML =
+      '<span class="lesson-idx">' + lesson.id + '</span>' +
+      '<span><span class="lesson-title">' + lesson.title + '</span>' +
+      '<span class="lesson-desc">' + lesson.desc + '</span>' +
+      '<span class="lesson-keys">' + lesson.keys + bestTxt + '</span></span>';
+    li.addEventListener('click', function () {
+      state.lessonId = lesson.id;
+      renderLessonList();
+    });
+    el.lessonList.appendChild(li);
+  });
+}
+
+function refreshAdaptiveSummary() {
+  const store = loadStore();
+  const entries = Object.keys(store.charErrors)
+    .sort(function (a, b) { return store.charErrors[b] - store.charErrors[a]; })
+    .slice(0, 5);
+  if (!entries.length) {
+    el.adaptiveSummary.textContent = '尚無錯誤紀錄，第一次會先做基準鍵（a s d f j k l ;）暖身。';
+    return;
+  }
+  el.adaptiveSummary.textContent = '目前最常打錯的字元：' +
+    entries.map(function (c) { return '「' + c + '」×' + store.charErrors[c]; }).join('、') +
+    '。題目會針對這些鍵生成。';
+}
+
+/* ====================== 事件 ====================== */
+
+function bindEvents() {
+  el.tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { switchView(tab.dataset.view); });
+  });
+
+  el.modes.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.dataset.mode;
+      el.modes.forEach(function (b) {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      el.lessonPicker.hidden = state.mode !== 'lesson';
+      el.sprintPicker.hidden = state.mode !== 'sprint';
+      el.adaptivePicker.hidden = state.mode !== 'adaptive';
+      if (state.mode === 'adaptive') refreshAdaptiveSummary();
+    });
+  });
+
+  el.chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.sprintSeconds = parseInt(chip.dataset.sprint, 10);
+      el.chips.forEach(function (c) {
+        const on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    });
+  });
+
+  el.optKeyboard.addEventListener('change', function () { setOption('keyboard', el.optKeyboard.checked); });
+  el.optFinger.addEventListener('change', function () { setOption('finger', el.optFinger.checked); });
+  el.optBackspace.addEventListener('change', function () { setOption('backspace', el.optBackspace.checked); });
+  el.optLive.addEventListener('change', function () { setOption('live', el.optLive.checked); });
+
+  el.startBtn.addEventListener('click', function () { startRun(); });
+  el.restartBtn.addEventListener('click', function () { startRun(); });
+  el.quitBtn.addEventListener('click', function () { backToSetup(); });
+  el.againBtn.addEventListener('click', function () { startRun(); });
+  el.backBtn.addEventListener('click', function () { backToSetup(); });
+  el.nextBtn.addEventListener('click', function () {
+    const idx = LESSONS.findIndex(function (l) { return l.id === state.lessonId; });
+    if (idx >= 0 && idx < LESSONS.length - 1) state.lessonId = LESSONS[idx + 1].id;
+    state.mode = 'lesson';
+    renderLessonList();
+    startRun();
+  });
+
+  el.clearHistory.addEventListener('click', function () {
+    const store = loadStore();
+    store.history = [];
+    store.best = {};
+    store.charErrors = {};
+    saveStore();
+    renderHistory();
+    renderLessonList();
+    refreshAdaptiveSummary();
+  });
+
+  el.textDisplay.addEventListener('mousedown', function (e) {
+    e.preventDefault();
+    el.textDisplay.focus();
+  });
+  el.textDisplay.addEventListener('blur', function () { /* 保持狀態，不暫停 */ });
+
+  [el.calcChars, el.calcSeconds].forEach(function (input) {
+    input.addEventListener('input', updateCalculator);
+  });
+
+  document.addEventListener('keydown', onKeyDown);
+}
+
+function setOption(key, value) {
+  state.options[key] = value;
+  const store = loadStore();
+  store.options[key] = value;
+  saveStore();
+  applyOptionVisibility();
+}
+
+function applyOptionVisibility() {
+  el.keyboard.hidden = !state.options.keyboard;
+  el.kbdLegend.hidden = !state.options.keyboard;
+  el.fingerHint.hidden = !state.options.finger;
+  el.statWpm.parentElement.hidden = false;
+  if (!state.options.live) {
+    el.statWpm.textContent = '—';
+  }
+}
+
+function switchView(view) {
+  state.view = view;
+  Object.keys(el.views).forEach(function (k) { el.views[k].hidden = k !== view; });
+  el.tabs.forEach(function (t) {
+    const on = t.dataset.view === view;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (view === 'history') renderHistory();
+}
+
+/* ====================== 開始 / 結束 ====================== */
+
+function startRun() {
+  const store = loadStore();
+  state.index = 0;
+  state.results = [];
+  state.errorStrokes = 0;
+  state.charStrokes = 0;
+  state.combo = 0;
+  state.bestCombo = 0;
+  state.started = false;
+  state.startedAt = 0;
+  state.finishedAt = 0;
+  state.finished = false;
+
+  if (state.mode === 'lesson') {
+    const lesson = LESSONS.find(function (l) { return l.id === state.lessonId; }) || LESSONS[0];
+    state.text = lesson.text;
+    state.label = lesson.title;
+  } else if (state.mode === 'sprint') {
+    state.text = buildSprintText(140, makeRng(Date.now() & 0xffff));
+    state.label = '衝刺模式 ' + state.sprintSeconds + ' 秒';
+  } else {
+    const drill = buildAdaptiveDrill(store.charErrors, SPRINT_WORDS, makeRng(Date.now() & 0xffff));
+    state.text = drill.text;
+    state.label = '智慧弱鍵練習';
+    state.weakKeys = drill.weakKeys;
+  }
+
+  state.results = new Array(state.text.length).fill(false);
+
+  el.lessonName.textContent = state.label +
+    (state.mode === 'adaptive' && state.weakKeys ? '（弱鍵：' + state.weakKeys.join(' ') + '）' : '');
+  el.setupPanel.hidden = true;
+  el.startHint.hidden = true;
+  el.resultsPanel.hidden = true;
+  el.typingPanel.hidden = false;
+  el.statClockLabel.textContent = state.mode === 'sprint' ? '剩餘時間' : '經過時間';
+
+  renderText();
+  updateStats();
+  updateKeyboardHighlight();
+  el.textDisplay.focus();
+
+  if (state.timer) clearInterval(state.timer);
+  state.timer = setInterval(onTick, 200);
+}
+
+function renderText() {
+  el.textDisplay.innerHTML = '';
+  spans = [];
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < state.text.length; i++) {
+    const s = document.createElement('span');
+    s.className = 'ch pending' + (state.text[i] === ' ' ? ' space' : '');
+    s.textContent = state.text[i];
+    frag.appendChild(s);
+    spans.push(s);
+  }
+  el.textDisplay.appendChild(frag);
+  el.textDisplay.scrollTop = 0;
+  lastLineTop = -1;
+  measureLines();
+  paint(0);
+}
+
+function backToSetup() {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  state.finished = true;
+  state.text = '';
+  state.index = 0;
+  el.typingPanel.hidden = true;
+  el.resultsPanel.hidden = true;
+  el.setupPanel.hidden = false;
+  renderLessonList();
+  refreshAdaptiveSummary();
+}
+
+/* ====================== 輸入處理 ====================== */
+
+function onKeyDown(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+  // 還在選單、或尚未按「開始練習」：提示使用者而不是默默忽略
+  if (state.view !== 'practice' || !state.text || state.finished) {
+    if (state.view === 'practice' && !state.text && !state.finished && e.key.length === 1) {
+      el.startHint.hidden = false;
+      el.startBtn.classList.add('pulse');
+      window.setTimeout(function () { el.startBtn.classList.remove('pulse'); }, 950);
+    }
+    return;
+  }
+
+  if (e.key === 'Escape') { e.preventDefault(); backToSetup(); return; }
+  if (e.key === 'Backspace') {
+    e.preventDefault();
+    doBackspace();
+    return;
+  }
+  if (e.key === 'Tab' || e.key === 'Enter' || e.key.length !== 1) {
+    if (e.key === 'Tab' || e.key === 'Enter') e.preventDefault();
+    return;
+  }
+  e.preventDefault();
+  typeChar(e.key);
+}
+
+function typeChar(ch) {
+  if (!state.started) {
+    state.started = true;
+    state.startedAt = Date.now();
+  }
+  const expected = state.text[state.index];
+  const ok = ch === expected;
+
+  state.charStrokes++;
+  if (!ok) {
+    state.errorStrokes++;
+    const store = loadStore();
+    const key = expected.toLowerCase();
+    store.charErrors[key] = (store.charErrors[key] || 0) + 1;
+    saveStore();
+  }
+
+  state.results[state.index] = ok;
+  const at = state.index;
+  state.index++;
+
+  state.combo = ok ? state.combo + 1 : 0;
+  if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+
+  paint(at);
+  paint(state.index);
+  scrollToCurrent();
+  updateStats();
+  updateKeyboardHighlight();
+  maybeComboFlash();
+
+  if (state.index >= state.text.length) finish('completed');
+}
+
+function doBackspace() {
+  if (!state.options.backspace || state.index === 0) return;
+  const at = state.index;
+  state.index--;
+  state.results[state.index] = false;
+  state.combo = 0;
+  paint(state.index);
+  paint(at);
+  scrollToCurrent();
+  updateStats();
+  updateKeyboardHighlight();
+}
+
+function paint(i) {
+  if (!spans[i]) return;
+  let cls = 'ch ';
+  if (i === state.index && !state.finished) cls += 'current';
+  else if (i < state.index) cls += state.results[i] ? 'correct' : 'wrong';
+  else cls += 'pending';
+  if (state.text[i] === ' ') cls += ' space';
+  spans[i].className = cls;
+}
+
+/* 量測實際行高，並把文本區固定成「只看得到三行」的高度。 */
+function measureLines() {
+  const box = el.textDisplay;
+  let lh = 0, pad = 44;
+
+  try {
+    const cs = window.getComputedStyle ? window.getComputedStyle(box) : null;
+    if (cs) {
+      lh = Math.round((parseFloat(cs.fontSize) || 27) * 1.85);
+      pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    }
+  } catch (e) { /* 量測失敗時用預設值 */ }
+
+  if (spans[0] && spans[0].offsetHeight) lh = spans[0].offsetHeight;  // 最準：直接量字元
+  if (!lh) lh = 50;
+
+  lineHeightPx = lh;
+  box.style.height = (VISIBLE_LINES * lh + pad) + 'px';
+}
+
+/* 三行視窗：一次只顯示三行，當前行固定在中間那行。
+   同一行內打字完全不捲動；游標換行時，視窗才整行往上跳一次。 */
+function scrollToCurrent() {
+  const s = spans[state.index];
+  if (!s) return;
+  const box = el.textDisplay;
+  const lineTop = s.offsetTop;
+
+  if (lineTop === lastLineTop) return;   // 同一行：不捲動
+  lastLineTop = lineTop;
+
+  const lineIndex = Math.round(lineTop / lineHeightPx);
+  const target = Math.max(0, lineIndex - 1) * lineHeightPx;  // 讓當前行落在中間
+  if (Math.abs(box.scrollTop - target) > 0.5) box.scrollTop = target;
+}
+
+function maybeComboFlash() {
+  const marks = { 10: '連擊 10！', 25: '連擊 25！', 50: '連擊 50！', 100: '連擊 100！' };
+  const msg = marks[state.combo];
+  if (!msg) return;
+  el.comboFlash.textContent = msg;
+  el.comboFlash.classList.add('show');
+  window.setTimeout(function () { el.comboFlash.classList.remove('show'); }, 700);
+}
+
+/* ====================== 統計與鍵盤提示 ====================== */
+
+function correctCount() {
+  let n = 0;
+  for (let i = 0; i < state.index; i++) if (state.results[i]) n++;
+  return n;
+}
+
+function elapsedMs() {
+  if (!state.started) return 0;
+  const end = state.finishedAt || Date.now();
+  return end - state.startedAt;
+}
+
+function updateStats() {
+  const correct = correctCount();
+  const ms = elapsedMs();
+  const wpm = computeWpm(correct, ms);
+  const acc = computeAccuracy(correct, state.charStrokes);
+
+  el.statWpm.textContent = state.options.live ? wpm.toFixed(1) : '—';
+  el.statAcc.textContent = (state.charStrokes ? (acc * 100).toFixed(1) : '100.0') + '%';
+  el.statErr.textContent = String(state.errorStrokes);
+
+  if (state.mode === 'sprint' && state.started && !state.finished) {
+    const left = Math.max(0, state.sprintSeconds * 1000 - ms);
+    el.statClock.textContent = (left / 1000).toFixed(1) + 's';
+  } else {
+    el.statClock.textContent = (ms / 1000).toFixed(1) + 's';
+  }
+
+  const prog = state.text.length ? (state.index / state.text.length) * 100 : 0;
+  el.statProg.textContent = prog.toFixed(0) + '%';
+  el.comboValue.textContent = String(state.combo);
+  el.comboFill.style.width = Math.min(100, (state.combo % 50) * 2) + '%';
+}
+
+function updateKeyboardHighlight() {
+  Object.keys(keyEls).forEach(function (code) {
+    keyEls[code].classList.remove('next', 'next-soft');
+  });
+  if (!state.options.keyboard || state.finished) {
+    el.fingerHint.textContent = '';
+    return;
+  }
+  const ch = state.text[state.index];
+  if (ch === undefined) return;
+  const info = fingerHintForChar(ch);
+  if (state.options.finger) el.fingerHint.textContent = info.text;
+  if (info.code && keyEls[info.code]) keyEls[info.code].classList.add('next');
+  if (info.shiftCode && keyEls[info.shiftCode]) keyEls[info.shiftCode].classList.add('next-soft');
+}
+
+function onTick() {
+  if (!state.text || state.finished) return;
+  if (state.mode === 'sprint' && state.started && elapsedMs() >= state.sprintSeconds * 1000) {
+    finish('timeup');
+    return;
+  }
+  updateStats();
+}
+
+/* ====================== 結束與結果 ====================== */
+
+function finish(reason) {
+  state.finishedAt = Date.now();
+  state.finished = true;
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+
+  const correct = correctCount();
+  const ms = Math.max(1, elapsedMs());
+  const minutes = ms / 60000;
+  const wpm = computeWpm(correct, ms);
+  const raw = computeRawWpm(state.charStrokes, ms);
+  const acc = computeAccuracy(correct, state.charStrokes);
+  const seconds = ms / 1000;
+
+  // 儲存紀錄
+  const store = loadStore();
+  store.history.unshift({
+    ts: Date.now(),
+    mode: state.mode,
+    label: state.label,
+    wpm: Math.round(wpm * 10) / 10,
+    accuracy: Math.round(acc * 1000) / 10,
+    errors: state.errorStrokes,
+    seconds: Math.round(seconds * 10) / 10,
+    correct: correct,
+    strokes: state.charStrokes,
+    combo: state.bestCombo
+  });
+  store.history = store.history.slice(0, 200);
+  const bestKey = state.mode === 'lesson' ? 'lesson-' + state.lessonId : state.mode;
+  if (!store.best[bestKey] || wpm > store.best[bestKey]) store.best[bestKey] = Math.round(wpm * 10) / 10;
+  saveStore();
+
+  // 畫面
+  el.resultsTitle.textContent = reason === 'timeup' ? '時間到！' : '練習完成！';
+  el.resWpm.textContent = wpm.toFixed(1);
+  el.resCorrect.textContent = String(correct);
+  el.resStrokes.textContent = String(state.charStrokes);
+  el.resErr.textContent = String(state.errorStrokes);
+  el.resAcc.textContent = (acc * 100).toFixed(1) + '%';
+  el.resTime.textContent = seconds.toFixed(1) + ' 秒';
+  el.resRaw.textContent = raw.toFixed(1);
+
+  const words = correct / 5;
+  el.resCalc.innerHTML = '';
+  [
+    '正確字元數：<b>' + correct + '</b> 個（空格與標點打對也各算 1 個）',
+    '換算成單詞：' + correct + ' ÷ 5 = <b>' + words.toFixed(1) + '</b>',
+    '經過時間：' + seconds.toFixed(1) + ' 秒 = <b>' + minutes.toFixed(3) + '</b> 分鐘',
+    'WPM ＝ ' + words.toFixed(1) + ' ÷ ' + minutes.toFixed(3) + ' = <b>' + wpm.toFixed(1) + '</b>'
+  ].forEach(function (line) {
+    const li = document.createElement('li');
+    li.innerHTML = line;
+    el.resCalc.appendChild(li);
+  });
+
+  const best = store.best[bestKey];
+  el.resBest.textContent = best
+    ? '此項目的最佳紀錄：' + best.toFixed(1) + ' WPM　·　最高連擊：' + state.bestCombo
+    : '最高連擊：' + state.bestCombo;
+
+  el.typingPanel.hidden = true;
+  el.resultsPanel.hidden = false;
+  renderHistory();
+  renderLessonList();
+  refreshAdaptiveSummary();
+}
+
+/* ====================== 紀錄與計算工具 ====================== */
+
+function renderHistory() {
+  const store = loadStore();
+  el.historyBody.innerHTML = '';
+  store.history.slice(0, 50).forEach(function (row) {
+    const tr = document.createElement('tr');
+    const d = new Date(row.ts);
+    const pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    tr.innerHTML =
+      '<td>' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</td>' +
+      '<td>' + modeName(row.mode) + '</td>' +
+      '<td>' + row.label + '</td>' +
+      '<td><b>' + row.wpm.toFixed(1) + '</b></td>' +
+      '<td>' + row.accuracy.toFixed(1) + '%</td>' +
+      '<td>' + row.errors + '</td>' +
+      '<td>' + row.seconds.toFixed(1) + '</td>';
+    el.historyBody.appendChild(tr);
+  });
+  el.historyEmpty.hidden = store.history.length > 0;
+
+  el.bestList.innerHTML = '';
+  const keys = Object.keys(store.best);
+  if (!keys.length) {
+    el.bestList.innerHTML = '<li>尚無紀錄</li>';
+  } else {
+    keys.forEach(function (k) {
+      const li = document.createElement('li');
+      const name = k.indexOf('lesson-') === 0
+        ? (LESSONS.find(function (l) { return 'lesson-' + l.id === k; }) || {}).title || k
+        : modeName(k);
+      li.innerHTML = name + '：<b>' + store.best[k].toFixed(1) + '</b> WPM';
+      el.bestList.appendChild(li);
+    });
+  }
+}
+
+function modeName(mode) {
+  if (mode === 'lesson') return '課程';
+  if (mode === 'sprint') return '衝刺';
+  if (mode === 'adaptive') return '弱鍵';
+  return mode;
+}
+
+function updateCalculator() {
+  const chars = Math.max(0, parseFloat(el.calcChars.value) || 0);
+  const seconds = Math.max(1, parseFloat(el.calcSeconds.value) || 0);
+  const ms = seconds * 1000;
+  const wpm = computeWpm(chars, ms);
+  el.calcResult.textContent = wpm.toFixed(1);
+  el.calcTrace.textContent =
+    '計算：' + chars + ' ÷ 5 = ' + (chars / 5).toFixed(1) + ' 個單詞；' +
+    seconds + ' 秒 = ' + (ms / 60000).toFixed(3) + ' 分鐘；' +
+    (chars / 5).toFixed(1) + ' ÷ ' + (ms / 60000).toFixed(3) + ' = ' + wpm.toFixed(1) + ' WPM';
+}
+
+/* ====================== 啟動 ====================== */
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    LESSONS: LESSONS,
+    SPRINT_WORDS: SPRINT_WORDS,
+    KEY_ROWS: KEY_ROWS,
+    computeWpm: computeWpm,
+    computeRawWpm: computeRawWpm,
+    computeAccuracy: computeAccuracy,
+    buildAdaptiveDrill: buildAdaptiveDrill,
+    buildSprintText: buildSprintText,
+    fingerHintForChar: fingerHintForChar,
+    makeRng: makeRng
+  };
+}
+</script>
+</body>
+</html>

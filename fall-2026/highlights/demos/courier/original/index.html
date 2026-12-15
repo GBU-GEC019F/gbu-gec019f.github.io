@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEON VAULT — Sky Courier</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-title">NEON VAULT</div>
+      <div class="hud-obj">Collect <b id="shards">0</b>/<span id="shardsTotal">8</span> energy cores, then reach the extraction gate</div>
+      <div class="bar"><div id="progressFill" class="bar-fill"></div></div>
+      <div id="gateState" class="gate locked">GATE LOCKED</div>
+    </div>
+
+    <div class="hud-right">
+      <div class="stat"><span class="k">TIME</span><span id="timer" class="v">2:30</span></div>
+      <div class="stat"><span class="k">SHIELDS</span><span id="shields" class="v"></span></div>
+      <div class="stat"><span class="k">SCORE</span><span id="score" class="v">0</span></div>
+      <div class="sound">
+        <button id="btnSound" title="Mute / unmute (M)" aria-label="Mute or unmute">SOUND ON</button>
+        <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume" />
+        <span id="volLabel">70</span>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="hint" class="hint">WASD move · Mouse drag orbit · Space jump · Shift sprint · Esc pause · R restart</div>
+  </div>
+
+  <div id="demoBadge" class="demo-badge hidden">
+    <div class="db-left">
+      <div class="db-title"><span class="dot"></span> DEMO MODE — automated playthrough</div>
+      <div class="db-sub">No input needed · press Esc or click Stop Demo to return to the menu</div>
+    </div>
+    <button id="btnStopDemo">Stop Demo</button>
+  </div>
+
+  <!-- ================= START / MENU ================= -->
+  <div id="overlayStart" class="overlay">
+    <div class="panel">
+      <div class="kicker">A 3D SKY-EXTRACTION RUN · BUILT WITH THREE.JS</div>
+      <h1>NEON VAULT</h1>
+      <p class="sub">You are a sky courier on a dead orbital plaza. Eight energy cores are scattered
+        across the platforms. Grab all of them before the vault re-locks — then get to the gate.</p>
+
+      <div class="cols">
+        <div class="col">
+          <h3>Your run</h3>
+          <ul>
+            <li><b>Goal</b> — 8 cores, then the extraction gate</li>
+            <li><b>Timer</b> — 2:30 to finish the run</li>
+            <li><b>Danger</b> — 5 sentries; each hit costs a shield</li>
+            <li><b>Shields</b> — 4. Lose them all and the run ends</li>
+            <li><b>Falling</b> — off the edge costs a shield</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Controls</h3>
+          <ul class="keys">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows — move</li>
+            <li><b>Mouse drag</b> — orbit camera</li>
+            <li><kbd>Space</kbd> — jump</li>
+            <li><kbd>Shift</kbd> — sprint</li>
+            <li><kbd>R</kbd> restart · <kbd>Esc</kbd> pause · <kbd>M</kbd> mute</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnStart" class="btn primary">START RUN</button>
+        <button id="btnDemo" class="btn ghost">▶ WATCH DEMO</button>
+      </div>
+      <p class="fine">Sound starts after you click a button (browser autoplay rule). Use the volume slider or <b>M</b> to mute.</p>
+    </div>
+  </div>
+
+  <!-- ================= PAUSE ================= -->
+  <div id="overlayPause" class="overlay hidden">
+    <div class="panel small">
+      <h2>PAUSED</h2>
+      <div class="actions">
+        <button id="btnResume" class="btn primary">RESUME</button>
+        <button id="btnRestartPause" class="btn ghost">RESTART</button>
+        <button id="btnMenuPause" class="btn ghost">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <div id="overlayEnd" class="overlay hidden">
+    <div class="panel small">
+      <h2 id="endTitle">EXTRACTION COMPLETE</h2>
+      <p id="endLine" class="sub"></p>
+      <div id="endStats" class="end-stats"></div>
+      <div class="actions">
+        <button id="btnRetry" class="btn primary">RUN AGAIN</button>
+        <button id="btnMenuEnd" class="btn ghost">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

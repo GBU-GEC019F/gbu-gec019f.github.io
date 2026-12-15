@@ -63,6 +63,10 @@ async function load() {
     const response = await fetch('data/catalog.json?v=fall-2026', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Catalog request failed');
     catalog = await response.json();
+    // Keep this edition available at its own URL when the current class changes.
+    const showHighlights = catalog.session.id === 'fall-2026';
+    el('highlights').hidden = !showHighlights;
+    document.querySelector('nav a[href="#highlights"]').hidden = !showHighlights;
     if (!catalog.session?.id || !catalog.session?.label || !Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
     el('gallery-title').textContent = 'Project gallery — ' + catalog.session.label;
     el('session-description').textContent = 'Projects by the ' + catalog.session.label + ' class · G01–G15.';

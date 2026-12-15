@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b1a">
+  <meta name="description" content="十款经典小游戏的中英双语离线启动台。">
+  <title>像素游乐场 · Pixel Playground</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body><div style="position:relative;z-index:9999;background:#172b45;color:white;padding:10px 18px;font:14px/1.6 sans-serif"><a style="color:white" href="../../play.html">← 精选试玩</a> · <a style="color:white" href="../../gallery.html">返回匿名作品展</a> · 学生作品 · 使用 AI 辅助制作</div>
+  <a class="skip-link" href="#main">跳到主要内容 / Skip to content</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button id="brandHome" class="brand" aria-label="返回游戏菜单 / Return to game menu">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>像素游乐场</strong><small>PIXEL PLAYGROUND</small></span>
+    </button>
+    <div class="topbar-note"><span class="live-dot" aria-hidden="true"></span> 离线可玩 · OFFLINE READY</div>
+  </header>
+
+  <main id="main">
+    <section id="homeView" class="home-view" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow">10 GAMES · ONE LAUNCHPAD</p>
+        <h1 id="homeTitle">选择你的下一场<br><span>迷你冒险。</span></h1>
+        <p>无需下载，无需登录。选择一张卡片，即刻开玩。<br class="wide-only"> No downloads. No sign-in. Just pick a game and play.</p>
+        <div class="hero-chips" aria-label="Features">
+          <span>⌨ 键盘</span><span>☝ 触屏</span><span>◎ 响应式</span>
+        </div>
+      </div>
+      <div id="gameGrid" class="game-grid" aria-label="游戏列表 / Game list"></div>
+    </section>
+
+    <section id="gameView" class="game-view" hidden aria-live="polite">
+      <div class="game-shell">
+        <div class="game-header">
+          <button id="homeBtn" class="btn btn-ghost">← 返回菜单 <span>/ Home</span></button>
+          <div class="game-title-wrap">
+            <div id="gameIcon" class="game-icon" aria-hidden="true"></div>
+            <div><p id="gameNumber" class="eyebrow"></p><h2 id="gameTitle"></h2></div>
+          </div>
+          <button id="restartBtn" class="btn btn-primary">↻ 重新开始 <span>/ Restart</span></button>
+        </div>
+        <div id="gameMeta" class="game-meta"></div>
+        <div id="gameArea" class="game-area"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>PIXEL PLAYGROUND</span><span>本地运行 · 隐私友好 · 纯原生代码</span><span>MADE FOR PLAY</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

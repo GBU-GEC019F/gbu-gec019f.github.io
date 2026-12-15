@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Token Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body><div style="position:relative;z-index:9999;background:#172b45;color:white;padding:10px 18px;font:14px/1.6 sans-serif"><a style="color:white" href="../../play.html">← 精选试玩</a> · <a style="color:white" href="../../gallery.html">返回匿名作品展</a> · 学生作品 · 使用 AI 辅助制作</div>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">TRANSFORMER EXPLORER</p>
+      <h1>Next Token Lab</h1>
+      <p class="subtitle">Predict first. Reveal a simulated probability distribution. Then change the context and see what moves.</p>
+    </header>
+
+    <section class="panel controls" aria-labelledby="experiment-heading">
+      <div class="section-heading">
+        <span class="step">01</span>
+        <div>
+          <h2 id="experiment-heading">Choose an experiment</h2>
+          <p>Start from one of the two selected examples or edit the text yourself.</p>
+        </div>
+      </div>
+
+      <div class="example-switcher" role="group" aria-label="Example sentences">
+        <button class="example-button active" data-example="normal" type="button">
+          <strong>Predictable</strong>
+          <span>A familiar phrase</span>
+        </button>
+        <button class="example-button" data-example="ambiguous" type="button">
+          <strong>Ambiguous</strong>
+          <span>Many continuations fit</span>
+        </button>
+      </div>
+
+      <label for="prompt">Context</label>
+      <textarea id="prompt" rows="3" spellcheck="false">An apple a day keeps the doctor </textarea>
+      <p id="mode-note" class="mode-note">A familiar phrase often produces one dominant continuation.</p>
+
+      <div class="prediction-row">
+        <div>
+          <label for="prediction">Your predicted next token</label>
+          <input id="prediction" type="text" placeholder="Type before revealing" autocomplete="off">
+        </div>
+        <button id="reveal" class="primary-button" type="button">Reveal simulation</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel results hidden" aria-live="polite" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <span class="step">02</span>
+        <div>
+          <h2 id="results-heading">Inspect the distribution</h2>
+          <p id="prediction-feedback">Your prediction is recorded above.</p>
+        </div>
+      </div>
+
+      <div class="temperature-control">
+        <div>
+          <label for="temperature">Temperature: <output id="temperature-value">1.0</output></label>
+          <p>Lower values sharpen the distribution; higher values flatten it.</p>
+        </div>
+        <input id="temperature" type="range" min="0.4" max="1.8" value="1" step="0.1">
+      </div>
+
+      <div id="chart" class="chart" aria-label="Simulated next-token probabilities"></div>
+
+      <div class="continuation-card">
+        <span>Sample continuation</span>
+        <p><span id="context-preview"></span><mark id="selected-token"></mark></p>
+        <button id="sample" class="secondary-button" type="button">Sample another token</button>
+      </div>
+    </section>
+
+    <section class="panel explanation" aria-labelledby="model-heading">
+      <div class="section-heading">
+        <span class="step">03</span>
+        <div>
+          <h2 id="model-heading">What this model demonstrates</h2>
+          <p>One generation step chooses among possible next tokens, then repeats with the chosen token added to the context.</p>
+        </div>
+      </div>
+
+      <div class="flow" aria-label="Simplified next-token generation flow">
+        <div>Existing context</div><span>→</span>
+        <div>Token probabilities</div><span>→</span>
+        <div>Select one token</div><span>→</span>
+        <div>Add it to context</div>
+      </div>
+
+      <aside class="simulation-warning">
+        <strong>Simulation—not a live Transformer.</strong>
+        <p>The candidate tokens and base probabilities are handcrafted for learning. The page does not tokenize text, run attention layers, use learned parameters, or verify facts. Temperature is demonstrated with a simplified mathematical adjustment.</p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

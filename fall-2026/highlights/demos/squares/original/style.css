@@ -1,0 +1,57 @@
+:root {
+  --x: #c0392b;
+  --o: #1b1b1f;
+  --bg: #f7f8fa;
+  --cell: #ffffff;
+  --line: #8a94a6;
+  --active: #2e8b57;
+  --blue: #0b5fa5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 20px 12px 40px;
+  font-family: -apple-system, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: #1b1b1f;
+}
+main { max-width: 640px; margin: 0 auto; text-align: center; }
+h1 { margin: 0 0 2px; font-size: 24px; }
+.sub { color: #6b7280; font-size: 13px; margin: 0 0 12px; }
+
+.bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.bar button {
+  border: 1px solid var(--line); background: #fff; border-radius: 20px;
+  padding: 6px 16px; font-size: 14px; cursor: pointer;
+}
+.bar button:hover { border-color: var(--blue); color: var(--blue); }
+.bar button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+#status { font-size: 15px; font-weight: 600; margin: 4px 0 12px; min-height: 22px; }
+
+#board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: #39424e; padding: 8px; border-radius: 10px;
+}
+.sboard {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: #d7dce4; padding: 2px; position: relative; border-radius: 4px;
+}
+.sboard.dim { opacity: 0.4; }
+.sboard.active { outline: 3px solid var(--active); outline-offset: -2px; border-radius: 4px; }
+.sboard.won-x { background: #f3c9c4; }
+.sboard.won-o { background: #cfd2d6; }
+.sboard::after {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 64px; font-weight: 800; pointer-events: none; opacity: 0.28;
+}
+.sboard.won-x::after { content: "X"; color: var(--x); }
+.sboard.won-o::after { content: "O"; color: var(--o); }
+
+.cell {
+  border: none; background: var(--cell); aspect-ratio: 1; font-size: 22px; font-weight: 700;
+  cursor: pointer; border-radius: 3px; padding: 0;
+}
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+.cell:disabled { cursor: default; }
+
+@media (max-width: 420px) { .cell { font-size: 16px; } }

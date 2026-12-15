@@ -4,3 +4,16 @@
 @media(min-width:1600px){.introduction h1{font-size:78px}}@media(max-width:1000px){.wrap{width:calc(100% - 64px)}.introduction{gap:40px;grid-template-columns:1.4fr 1fr;padding-block:64px}.introduction h1{font-size:55px}.publish-grid{gap:50px}.section-heading h2{font-size:37px}.search{min-width:270px}nav{gap:20px}.project{grid-template-columns:65px 1fr}.project>p{grid-column:2}}
 @media(max-width:650px){.wrap{width:calc(100% - 40px)}.masthead{min-height:0;padding-block:22px 20px;display:block}.identity strong{font-size:21px}nav{gap:22px;justify-content:space-between;margin-top:22px;font-size:12px}nav a:last-child{gap:6px}nav svg{width:16px}.introduction{grid-template-columns:1fr;gap:30px;padding-block:43px 44px}.introduction h1{font-size:48px;max-width:15ch}.intro-note{padding:0;max-width:45ch}.intro-note>p:first-child{font-size:25px;margin-bottom:12px}.intro-note>p:nth-child(2){font-size:14px}.intro-note .text-link{margin-top:20px}.gallery{padding-top:26px;padding-bottom:40px}.section-heading{display:block}.section-heading h2{font-size:36px}.section-heading p{font-size:13px;max-width:38ch}.search{margin-top:25px;min-width:0;width:100%}.filters{margin-top:22px;gap:4px;padding-bottom:20px}.filters button{padding:7px 9px}.empty{grid-template-columns:1fr;gap:17px;padding-block:29px 36px}.empty h3{font-size:31px}.empty p{font-size:13px}.collection-meta{align-items:flex-start;padding-bottom:10px}.project{grid-template-columns:1fr;gap:10px;padding-block:24px}.project>p{grid-column:auto}.portfolios{padding-block:10px 44px}.portfolios .section-heading{padding-top:26px}.portfolios .text-link{margin-top:18px}.portfolio-empty{font-size:13px;padding-top:20px}.student{align-items:flex-start;flex-direction:column;gap:8px}.publish{padding-block:43px 48px}.publish-grid{grid-template-columns:1fr;gap:40px}.publish-intro h2{font-size:54px}.publish-intro>p{max-width:40ch}.publish li{padding-left:35px}.portfolio-guide{margin-left:35px}.publish h3{font-size:16px}.publish p{font-size:13px}footer{padding-block:28px 35px;flex-direction:column;gap:22px}footer br{display:initial}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Fall 2026 course exhibition */
+.highlights:not([hidden]){display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:7%;padding-block:35px 39px;border-bottom:1px solid var(--line)}
+.highlights .edition{color:var(--accent);font-size:13px;font-weight:650;letter-spacing:.035em}
+.highlights h2{font:650 clamp(29px,3vw,42px)/1.3 var(--body);margin:.35em 0 .3em}
+.highlights h2 a{text-decoration:none}.highlights h2 a:hover{text-decoration:underline}
+.highlights p:last-child{color:var(--muted);font-size:15px}
+.highlights-links a{display:flex;align-items:center;gap:14px;padding:10px 0;text-decoration:none;font-weight:600}
+.highlights-links a+a{border-top:1px solid var(--line)}
+.highlights-links span{margin-left:auto;color:var(--muted);font-size:13px;font-weight:400}
+.highlights-links a:after{content:"→";color:var(--accent)}
+.masthead nav [hidden]{display:none}
+@media(max-width:840px){.masthead nav{flex-wrap:wrap;gap:12px 18px}.highlights:not([hidden]){grid-template-columns:1fr;gap:14px;padding-block:26px}}

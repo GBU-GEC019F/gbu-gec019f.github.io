@@ -103,6 +103,18 @@ def build():
     (destination / "templates").mkdir(exist_ok=True)
     for filename in ("project.json", "student.json"):
         shutil.copyfile(ROOT / "templates" / filename, destination / "templates" / filename)
+    # Only reviewed paths are part of the archived Fall 2026 exhibition.
+    edition = ROOT / "fall-2026"
+    source = edition / "highlights"
+    for name in (edition / "public-files.txt").read_text(encoding="utf-8").splitlines():
+        path = source / name
+        if (not path.resolve().is_relative_to(source.resolve()) or path.is_symlink()
+                or path.suffix not in {".html", ".css", ".js", ".png", ".txt"}
+                or path.relative_to(source).as_posix() != name):
+            raise ValueError(f"Invalid exhibition file: {name}")
+        target = destination / "fall-2026/highlights" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
     (destination / ".nojekyll").touch()
     print(f"Built {len(data['projects'])} projects, {len(data['students'])} portfolios, {len(GROUPS)} groups")
 

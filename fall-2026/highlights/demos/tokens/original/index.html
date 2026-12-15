@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一个用于探索中文 Tokenization 的教学型交互网页">
+  <title>Token Lab · 中文词元化探索器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">TRANSFORMER EXPLORER</p>
+      <h1>Token Lab</h1>
+      <p class="subtitle">先做出你的预测，再决定是否揭晓系统的词元化结果。</p>
+    </header>
+
+    <section class="lab-card" aria-labelledby="step-input">
+      <div class="step-heading">
+        <span class="step-number">01</span>
+        <div>
+          <h2 id="step-input">输入短句</h2>
+          <p>请输入不超过 100 个字符的中文短句。</p>
+        </div>
+      </div>
+
+      <div class="example-row" aria-label="示例句子">
+        <button class="example-chip" type="button" data-example="今晚的月色很美。">普通示例</button>
+        <button class="example-chip" type="button" data-example="今天下雨，我骑车差点摔倒，好在我一把把把把住了。">歧义示例</button>
+      </div>
+
+      <label class="sr-only" for="sentence-input">输入短句</label>
+      <textarea id="sentence-input" maxlength="100" rows="4" placeholder="例如：今晚的月色很美。"></textarea>
+      <div class="input-meta">
+        <p id="input-message" role="status">等待输入</p>
+        <p><strong id="char-count">0</strong> / 100</p>
+      </div>
+      <button id="prepare-button" class="primary-button" type="button">交给系统分析</button>
+    </section>
+
+    <section id="prediction-card" class="lab-card is-locked" aria-labelledby="step-predict">
+      <div class="step-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2 id="step-predict">先写下你的预测</h2>
+          <p>用斜线“/”标出你认为的 token 边界。系统答案仍然隐藏。</p>
+        </div>
+      </div>
+
+      <p id="locked-sentence" class="sentence-preview">请先提交一个短句。</p>
+      <label for="guess-input">我的预测（可选，但建议完成）</label>
+      <input id="guess-input" type="text" placeholder="例如：今晚 / 的 / 月色 / 很 / 美 / 。" disabled>
+
+      <div class="choice-panel" aria-labelledby="reveal-question">
+        <p id="reveal-question">现在要查看系统答案吗？</p>
+        <div class="choice-actions">
+          <button id="wait-button" class="secondary-button" type="button" disabled>暂不查看</button>
+          <button id="reveal-button" class="primary-button" type="button" disabled>公布系统答案</button>
+        </div>
+        <p id="choice-feedback" class="choice-feedback" role="status"></p>
+      </div>
+    </section>
+
+    <section id="answer-card" class="lab-card answer-card" aria-labelledby="step-answer" hidden>
+      <div class="step-heading">
+        <span class="step-number">03</span>
+        <div>
+          <h2 id="step-answer">系统的模拟结果</h2>
+          <p>每个彩色标签代表一个模拟 token。</p>
+        </div>
+      </div>
+
+      <div id="token-output" class="token-output" aria-live="polite"></div>
+      <div class="result-grid">
+        <article>
+          <h3>Token 数量</h3>
+          <p id="token-total" class="metric">0</p>
+        </article>
+        <article>
+          <h3>你的预测</h3>
+          <p id="guess-review">未填写</p>
+        </article>
+      </div>
+      <div id="ambiguity-note" class="ambiguity-note" hidden></div>
+      <button id="reset-button" class="text-button" type="button">换一句重新挑战</button>
+    </section>
+
+    <aside class="notice" aria-label="模拟说明">
+      <h2>模拟说明</h2>
+      <p>本页面使用预设词典和简单的最长匹配规则进行教学模拟，不调用真实语言模型，也不代表任何特定 Transformer 的实际 tokenizer。真实模型可能按字、子词或字节拆分，同一句话在不同模型中会得到不同结果。</p>
+      <p><strong>主要简化：</strong>未展示 token ID、词表训练方法、字节编码和真实模型中的特殊 token。</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
