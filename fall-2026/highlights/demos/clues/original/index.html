@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>猜猜我是谁</title>
+  <style>
+    :root{--bg:#f5f7fb;--paper:#fff;--ink:#25324a;--muted:#69758b;--main:#596dc7;--main-dark:#4356ad;--mint:#e9f6ef;--line:#dde3ee;--danger:#a55a66;}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f7f8fd,#eff7f4);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",Arial,sans-serif}
+    button,input{font:inherit} button{cursor:pointer} button:focus-visible,input:focus-visible{outline:3px solid #aab7ee;outline-offset:2px}
+    .page{width:min(100%,1040px);margin:auto;padding:26px 18px 42px}.hero{text-align:center;margin:4px 0 22px}.hero h1{font-size:clamp(28px,5vw,38px);letter-spacing:.06em;margin:0 0 7px;color:#34478f}.hero p{margin:0;color:var(--muted)}
+    .status{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 20px;box-shadow:0 6px 18px #3b49620b;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.status-text{font-weight:700}.count{white-space:nowrap;background:var(--mint);padding:6px 11px;border-radius:99px;color:#337254;font-size:14px}
+    .character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.character{position:relative;min-height:205px;padding:16px 10px 13px;border:1px solid var(--line);border-radius:17px;background:var(--paper);color:var(--ink);box-shadow:0 5px 14px #3b49620b;transition:transform .18s,box-shadow .18s,opacity .18s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}.character:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 20px #3b49621b}.character:disabled{cursor:not-allowed}.avatar{width:122px;height:122px;display:block}.character-name{font-size:17px;font-weight:800}.character.excluded{opacity:.48;background:#f0f2f5;filter:grayscale(1)}.character.excluded .avatar,.character.excluded .character-name{text-decoration:line-through}.excluded-tag{display:none;position:absolute;top:10px;right:8px;background:#697386;color:#fff;border-radius:99px;font-size:12px;padding:4px 7px}.excluded .excluded-tag{display:block}
+    .controls,.history{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px;box-shadow:0 6px 18px #3b49620b}.ask-row{display:flex;gap:10px}.ask-row input{min-width:0;flex:1;border:1px solid #c8d0e0;border-radius:10px;padding:13px 14px;color:var(--ink)}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.button{border:0;border-radius:10px;padding:11px 17px;font-weight:700;transition:background .15s,transform .15s}.button:hover:not(:disabled){transform:translateY(-1px)}.primary{background:var(--main);color:#fff}.primary:hover:not(:disabled){background:var(--main-dark)}.secondary{background:#edf0fb;color:#4054aa}.restart{background:#f2f4f7;color:#526075}.button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:13px;color:var(--muted);margin:10px 1px 0}.history h2{font-size:17px;margin:0 0 11px}.records{max-height:255px;overflow:auto;padding-right:3px}.empty-record{color:var(--muted);margin:5px 0}.record{border-left:3px solid #9aacec;padding:8px 10px;margin:0 0 9px;background:#f7f8fd;border-radius:0 8px 8px 0;font-size:14px}.record-q{font-weight:700}.record-a{color:#43546d;margin-top:3px}
+    .modal{position:fixed;inset:0;z-index:5;background:#1c28496b;display:flex;align-items:center;justify-content:center;padding:18px}.modal[hidden]{display:none}.dialog{width:min(100%,560px);background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px #131b35aa}.dialog h2{margin:0 0 5px}.dialog p{color:var(--muted);margin:0 0 16px}.guess-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-height:48vh;overflow:auto}.guess-option{border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}.guess-option.selected{border-color:var(--main);background:#f1f3ff;box-shadow:inset 0 0 0 1px var(--main)}.mini-avatar{width:39px;height:39px;flex:none}.guess-option.excluded{opacity:.55}.guess-tag{font-size:11px;color:var(--danger);margin-left:auto}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+    @media(max-width:760px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.character{min-height:180px}.avatar{width:105px;height:105px}}
+    @media(max-width:520px){.page{padding:18px 12px 32px}.status{align-items:flex-start;flex-direction:column;padding:14px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.character{min-height:174px}.avatar{width:103px;height:103px}.ask-row{flex-direction:column}.ask-row .button{width:100%}.buttons .button{flex:1}.dialog{padding:18px}.guess-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero"><h1>猜猜我是谁</h1><p>提出一个属性问题，再手动排除不符合的人物吧！</p></header>
+    <section class="status" aria-live="polite"><span class="status-text" id="statusText">请通过提问找出隐藏人物</span><span class="count" id="excludedCount">已排除：0 / 8 人</span></section>
+    <section class="character-grid" id="characterGrid" aria-label="候选人物"></section>
+    <section class="controls" aria-label="游戏操作">
+      <div class="ask-row"><input id="questionInput" type="text" autocomplete="off" placeholder="例如：这个人戴眼镜吗？或这个人是长发吗？"><button class="button primary" id="askButton" type="button">提问</button></div>
+      <div class="buttons"><button class="button primary" id="guessButton" type="button">猜身份</button><button class="button restart" id="restartButton" type="button">重新开始</button></div>
+      <p class="hint">每次只能问一个属性：眼镜、胡子、男性或女性、发色、头发长度。</p>
+    </section>
+    <section class="history"><h2>本局问答记录</h2><div class="records" id="records"><p class="empty-record">还没有提问记录。</p></div></section>
+  </main>
+  <div class="modal" id="guessModal" hidden role="dialog" aria-modal="true" aria-labelledby="guessTitle">
+    <div class="dialog"><h2 id="guessTitle">选择你猜测的人物</h2><p>即使已排除的人物也可以选择。</p><div class="guess-list" id="guessList"></div><div class="modal-actions"><button class="button restart" id="cancelButton" type="button">取消</button><button class="button primary" id="confirmButton" type="button">确认猜测</button></div></div>
+  </div>
+  <script>
+  // 人物资料完全内置；如需扩展角色，请保持每个属性组合唯一，并补充对应头像展示。
+  const characters = [
+    {id:'xiaoming',name:'小明',gender:'男',glasses:true,beard:true,hairColor:'黑色',hairLength:'短头发'},
+    {id:'ajie',name:'阿杰',gender:'男',glasses:false,beard:false,hairColor:'棕色',hairLength:'短头发'},
+    {id:'dawei',name:'大伟',gender:'男',glasses:true,beard:false,hairColor:'金色',hairLength:'长头发'},
+    {id:'xiaogang',name:'小刚',gender:'男',glasses:false,beard:true,hairColor:'黑色',hairLength:'长头发'},
+    {id:'xiaohong',name:'小红',gender:'女',glasses:true,beard:false,hairColor:'黑色',hairLength:'长头发'},
+    {id:'xiaomei',name:'小美',gender:'女',glasses:false,beard:false,hairColor:'棕色',hairLength:'短头发'},
+    {id:'lili',name:'丽丽',gender:'女',glasses:true,beard:false,hairColor:'金色',hairLength:'短头发'},
+    {id:'anna',name:'安娜',gender:'女',glasses:false,beard:false,hairColor:'金色',hairLength:'长头发'}
+  ];
+  const colors={黑色:'#25303d',棕色:'#935c3d',金色:'#e3b749'};
+  let hiddenPerson, excluded=new Set(), records=[], gameOver=false, selectedId=null;
+  const $=id=>document.getElementById(id);
+  // 内联 SVG 卡通头像：发色、发长、眼镜和胡子均由人物属性绘制。
+  function avatar(person, small=false){
+    const hair=colors[person.hairColor], long=person.hairLength==='长头发', face=person.gender==='男'?'#f2c39d':'#f5c9aa';
+    const side=long?`<path d="M28 63 Q18 81 27 108 L45 105 V63 M92 63 Q102 81 93 108 L75 105 V63" fill="${hair}"/>`:'';
+    const fringe=long?'M31 58 Q33 22 60 20 Q87 22 89 58 Q74 46 60 48 Q45 46 31 58':'M30 53 Q32 27 60 25 Q88 27 90 53 L80 45 L70 51 L60 43 L48 51 L38 45Z';
+    const glasses=person.glasses?'<g fill="none" stroke="#34465a" stroke-width="3"><rect x="34" y="57" width="22" height="16" rx="5"/><rect x="64" y="57" width="22" height="16" rx="5"/><path d="M56 65h8 M29 63h5 M86 63h5"/></g>':'';
+    const beard=person.beard?'<path d="M44 77 Q60 95 76 77 Q74 98 60 101 Q46 98 44 77" fill="#503d36"/><path d="M52 83h16" stroke="#e8b68f" stroke-width="2"/>':'';
+    return `<svg class="${small?'mini-avatar':'avatar'}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="#e9edf9"/>${side}<circle cx="60" cy="62" r="31" fill="${face}"/><path d="${fringe}" fill="${hair}"/>${glasses}<circle cx="48" cy="64" r="2.3" fill="#374151"/><circle cx="72" cy="64" r="2.3" fill="#374151"/>${beard}<path d="M53 82 Q60 86 67 82" fill="none" stroke="#b76567" stroke-width="2" stroke-linecap="round"/></svg>`;
+  }
+  function renderCards(){const grid=$('characterGrid');grid.innerHTML=characters.map(p=>`<button class="character ${excluded.has(p.id)?'excluded':''}" type="button" data-id="${p.id}" ${gameOver?'disabled':''} aria-label="${p.name}${excluded.has(p.id)?'，已排除':''}">${avatar(p)}<span class="character-name">${p.name}</span><span class="excluded-tag">已排除</span></button>`).join('');grid.querySelectorAll('.character').forEach(btn=>btn.addEventListener('click',()=>{if(!gameOver){const id=btn.dataset.id;excluded.has(id)?excluded.delete(id):excluded.add(id);renderCards();updateStatus();}}));}
+  function updateStatus(message){const count=excluded.size;$('excludedCount').textContent=`已排除：${count} / 8 人`;if(gameOver)$('statusText').textContent=`恭喜你猜对了！隐藏人物是：${hiddenPerson.name}`;else $('statusText').textContent=message||'请通过提问找出隐藏人物';}
+  function renderRecords(){const el=$('records');el.innerHTML=records.length?records.map(r=>`<div class="record"><div class="record-q">问：${escapeHtml(r.question)}</div><div class="record-a">答：${escapeHtml(r.answer)}</div></div>`).join(''):'<p class="empty-record">还没有提问记录。</p>';el.scrollTop=el.scrollHeight;}
+  function escapeHtml(text){const d=document.createElement('div');d.textContent=text;return d.innerHTML;}
+  // 关键词规则：只识别指定的五类属性；有效结果始终基于当前隐藏人物数据。
+  function answerQuestion(q){const categories=[];const has=s=>s.some(word=>q.includes(word));
+    // 同时支持“黑发”及“头发是黑色 / 发色为黑色”等自然写法。
+    const hairColor=q.includes('黑发')||q.includes('黑色')?'黑色':q.includes('棕发')||q.includes('棕色')?'棕色':q.includes('金发')||q.includes('金色')?'金色':'';
+    if(q.includes('眼镜'))categories.push('glasses'); if(q.includes('胡子'))categories.push('beard');
+    if(hairColor)categories.push('color');
+    if(has(['短发','短头发','长发','长头发']))categories.push('length');
+    if(q.includes('性别')||q.includes('男')||q.includes('女'))categories.push('gender');
+    if(categories.length===0)return '这个问题无法回答，请换一个问题（只能问眼镜、胡子、性别、发色、头发长度相关）';
+    if(categories.length>1)return '一次只能询问一个属性，请重新提问。';
+    const type=categories[0];
+    if(type==='glasses')return hiddenPerson.glasses?'是':'否'; if(type==='beard')return hiddenPerson.beard?'是':'否';
+    if(type==='color')return hiddenPerson.hairColor===hairColor?'是':'否';
+    if(type==='length'){if(has(['短发','短头发']))return hiddenPerson.hairLength==='短头发'?'是':'否';return hiddenPerson.hairLength==='长头发'?'是':'否';}
+    const male=q.includes('男'),female=q.includes('女');if(male===female)return '请明确询问男性或女性，例如：这个人是男性吗？';return (male?hiddenPerson.gender==='男':hiddenPerson.gender==='女')?'是':'否';
+  }
+  function ask(){if(gameOver)return;const q=$('questionInput').value.trim();if(!q){updateStatus('请输入问题。');return;}const answer=answerQuestion(q);records.push({question:q,answer});renderRecords();$('questionInput').value='';updateStatus(answer==='是'||answer==='否'?undefined:answer);}
+  function renderGuessList(){const list=$('guessList');list.innerHTML=characters.map(p=>`<button class="guess-option ${selectedId===p.id?'selected':''} ${excluded.has(p.id)?'excluded':''}" type="button" data-id="${p.id}">${avatar(p,true)}<strong>${p.name}</strong>${excluded.has(p.id)?'<span class="guess-tag">已排除</span>':''}</button>`).join('');list.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{selectedId=btn.dataset.id;renderGuessList();}));}
+  function openModal(){if(gameOver)return;selectedId=null;renderGuessList();$('guessModal').hidden=false;}
+  function closeModal(){$('guessModal').hidden=true;}
+  function confirmGuess(){if(!selectedId){updateStatus('请先选择一名人物再确认猜测。');return;}if(selectedId===hiddenPerson.id){gameOver=true;closeModal();$('questionInput').disabled=true;$('askButton').disabled=true;$('guessButton').disabled=true;renderCards();updateStatus();}else{closeModal();updateStatus('猜错了，请继续提问和筛选。');}}
+  function restart(){hiddenPerson=characters[Math.floor(Math.random()*characters.length)];excluded=new Set();records=[];gameOver=false;selectedId=null;$('questionInput').value='';$('questionInput').disabled=false;$('askButton').disabled=false;$('guessButton').disabled=false;closeModal();renderCards();renderRecords();updateStatus();}
+  $('askButton').addEventListener('click',ask);$('questionInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ask();}});$('guessButton').addEventListener('click',openModal);$('restartButton').addEventListener('click',restart);$('cancelButton').addEventListener('click',closeModal);$('confirmButton').addEventListener('click',confirmGuess);$('guessModal').addEventListener('click',e=>{if(e.target===$('guessModal'))closeModal();});
+  restart();
+  </script>
+</body>
+</html>

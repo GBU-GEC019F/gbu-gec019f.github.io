@@ -1,0 +1,49 @@
+.progress-page .story-index{display:block;margin:52px 0 66px}
+.story-index ul{margin:0;padding:0;list-style:none}
+.progress-page .story-index h2{font-size:26px}
+.progress-page .student-stories{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.progress-page .story{padding:0;margin:0;border:0;scroll-margin:0}
+.case-head{display:grid;grid-template-columns:22% 1fr;align-items:center;gap:20px;min-height:205px;padding:36px 0}
+.case-head>b{font:700 clamp(66px,8.6vw,126px)/1 Arial,sans-serif;letter-spacing:-.04em}
+.case-head>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:18px}
+.case-head h2{grid-column:1/-1;margin:0;font-size:clamp(29px,3.35vw,49px);word-break:normal}
+.case-head .story-identity{margin:0;display:flex;gap:5px 18px;flex-wrap:wrap;align-items:center;font-size:16px}
+.story-identity strong:before{content:"";display:inline-block;vertical-align:middle;width:21px;height:4px;background:var(--orange);margin-right:10px}
+.case-head a{font-size:16px}.story-identity span{color:#e4e6ff}
+.progress-page .story-lead{font-size:19px;max-width:54em;margin:36px 0 12px calc(22% + 20px);color:var(--muted)}
+.progress-page .timeline{display:block;margin:0}
+.progress-page .evidence-step{display:grid;grid-template-columns:22% minmax(0,1fr);gap:0 20px;position:relative;border:none;margin:0;padding:38px 0}
+.progress-page .evidence-step:not(:last-child):before{content:"";position:absolute;top:57px;left:20px;height:100%;width:2px;background:var(--line)}
+.progress-page .evidence-step+.evidence-step:after{content:"";height:1px;position:absolute;top:0;right:0;left:calc(22% + 20px);background:var(--line)}
+.evidence-step .meta{grid-row:1/3;align-self:start;padding-left:52px;position:relative;font-size:16px}
+.evidence-step .meta:before{content:"";position:absolute;left:13px;top:12px;width:16px;height:16px;background:var(--blue)}
+.evidence-step:last-child .meta:before{background:var(--orange)}
+.evidence-step .meta b{font:700 clamp(23px,2vw,30px)/1.4 Arial,sans-serif;display:block;margin-bottom:8px;color:var(--blue)}
+.evidence-step h3{margin:0 0 16px;font-size:clamp(21px,1.9vw,27px)}
+.evidence-step .student-quote{padding:0;font-size:clamp(18px,1.42vw,21px);line-height:1.7;min-width:0}
+.evidence-step em{color:var(--blue)}
+.progress-page .interpretation{max-width:none;margin:0;padding:30px 0;display:grid;grid-template-columns:22% minmax(0,1fr);gap:20px;font-size:17px;color:var(--muted);background:var(--ice);box-shadow:0 0 0 100vmax var(--ice);clip-path:inset(0 -100vmax)}
+.interpretation strong{color:var(--blue)}
+.story-end{padding-top:28px;align-items:baseline;gap:16px 40px}
+.story-end span{margin-right:auto;color:var(--muted);font-weight:700}
+.progress-page .story-end a{font-size:17px;font-weight:700}
+.story-end .arrow:after{margin-left:18px}
+@media(max-width:930px){
+ .case-head{grid-template-columns:145px 1fr}.case-head .story-identity,.case-head a{font-size:14px}
+ .progress-page .story-lead{margin-left:0}.evidence-step .meta{padding-left:29px;font-size:14px}
+ .progress-page .evidence-step:not(:last-child):before{left:6px;top:53px}.evidence-step .meta:before{left:0;width:14px;height:14px;top:8px}
+}
+@media(max-width:760px){
+ .progress-page .story-index{margin:38px 0 46px}.case-head{display:block;padding:26px 0 32px}
+ .case-head>b{display:none}.case-head .story-identity{display:block}.story-identity strong,.story-identity span{display:block}.story-identity span{margin-top:6px}
+ .case-head>div{gap:16px 5px}.case-head h2{font-size:clamp(25px,6.6vw,34px);text-wrap:balance}
+ .case-head a{font-size:13px}.progress-page .story-lead{font-size:17px;margin:26px 0 0}
+ .progress-page .evidence-step,.progress-page .interpretation{display:block;padding:26px 0}
+ .progress-page .evidence-step:not(:last-child):before{display:none}.progress-page .evidence-step+.evidence-step:after{left:0}
+ .evidence-step .meta{display:flex;align-items:center;gap:12px;padding-left:25px;margin-bottom:12px}
+ .evidence-step .meta b{font-size:19px;margin:0}.evidence-step .meta:before{width:14px;height:4px;top:11px;background:var(--orange)}
+ .evidence-step .student-quote,.progress-page .interpretation{font-size:16px}
+ .interpretation strong{display:block;margin-bottom:8px;font-size:17px}
+ .story-end{gap:15px;font-size:14px}.progress-page .story-end a{font-size:15px}.progress-page .story-end .arrow{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+ .progress-page .student-stories{gap:24px}
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12111d">
+  <title>EasyTap — 三音区钢琴小游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <section id="homeScreen" class="screen active" aria-labelledby="gameTitle">
+      <div class="home-panel panel">
+        <header class="brand">
+          <p class="eyebrow">A POCKET PIANO RHYTHM GAME</p>
+          <h1 id="gameTitle">easy<span>tap</span></h1>
+          <p>用三排键盘弹奏熟悉旋律。看准高亮，轻轻落键。</p>
+        </header>
+
+        <div class="setup-grid">
+          <fieldset>
+            <legend>选择曲目</legend>
+            <div class="choice-row song-choices">
+              <button class="choice selected" type="button" data-song="twinkle" aria-pressed="true">
+                <span class="choice-mark">01</span><strong>小星星</strong><small>经典童谣</small>
+              </button>
+              <button class="choice" type="button" data-song="tigers" aria-pressed="false">
+                <span class="choice-mark">02</span><strong>两只老虎</strong><small>经典童谣</small>
+              </button>
+              <button class="choice" type="button" data-song="birthday" aria-pressed="false">
+                <span class="choice-mark">03</span><strong>生日快乐歌</strong><small>庆祝旋律</small>
+              </button>
+              <button class="choice" type="button" data-song="always" aria-pressed="false">
+                <span class="choice-mark">04</span><strong>いつも何度でも</strong><small>EasyTap 简化编曲</small>
+              </button>
+              <button class="choice" type="button" data-song="mooncloud" aria-pressed="false">
+                <span class="choice-mark">05</span><strong>月光の雲海</strong><small>EasyTap 简化编曲</small>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>选择模式</legend>
+            <div class="choice-row mode-choices">
+              <button class="choice selected" type="button" data-mode="practice" aria-pressed="true">
+                <span class="choice-icon">◎</span><strong>练习</strong><small>弹对以后才继续</small>
+              </button>
+              <button class="choice" type="button" data-mode="performance" aria-pressed="false">
+                <span class="choice-icon">◆</span><strong>演奏</strong><small>跟随节拍积累 Combo</small>
+              </button>
+              <button class="choice" type="button" data-mode="auto" aria-pressed="false">
+                <span class="choice-icon">▶</span><strong>Auto Play</strong><small>自动播放并跟随简谱</small>
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="settings">
+          <label>演奏速度
+            <select id="speedSelect">
+              <option value="0.75">慢速 · 75%</option>
+              <option value="1" selected>标准 · 100%</option>
+              <option value="1.2">快速 · 120%</option>
+            </select>
+          </label>
+          <label class="volume-label">音量 <output id="volumeValue">60%</output>
+            <input id="volumeInput" type="range" min="0" max="100" value="60">
+          </label>
+          <label class="toggle"><input id="metronomeToggle" type="checkbox" checked><span></span>节拍器</label>
+          <button id="muteButton" class="quiet-button" type="button" aria-pressed="false">声音开启</button>
+        </div>
+
+        <div class="key-map" aria-label="键盘映射">
+          <div><b>高音</b><span>Q W E R T Y U</span></div>
+          <div><b>中音</b><span>A S D F G H J</span></div>
+          <div><b>低音</b><span>Z X C V B N M</span></div>
+        </div>
+
+        <button id="startButton" class="primary-button" type="button">开始练习 <span>→</span></button>
+        <p class="local-note">原创实时合成钢琴音色 · 无需登录 · 无网络请求</p>
+      </div>
+    </section>
+
+    <section id="playScreen" class="screen" aria-label="EasyTap 演奏区">
+      <header class="game-header panel">
+        <button id="homeButton" class="icon-button" type="button" aria-label="返回首页">⌂</button>
+        <div class="now-playing"><small id="modeLabel">练习</small><strong id="songTitle">小星星</strong><span id="tempoLabel">90 BPM</span></div>
+        <div class="score-board">
+          <div><small>得分</small><b id="scoreValue">0</b></div>
+          <div><small>Combo</small><b id="comboValue">0</b></div>
+          <div><small>最高</small><b id="bestValue">0</b></div>
+        </div>
+        <button id="mutePlayButton" class="icon-button" type="button" aria-label="静音" aria-pressed="false">♪</button>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="暂停">Ⅱ</button>
+        <button id="restartButton" class="icon-button" type="button" aria-label="重新开始">↻</button>
+      </header>
+
+      <section class="play-content">
+        <div class="track-panel panel">
+          <div class="track-topline">
+            <span id="instruction">下一个：中音 1 · A</span>
+            <strong id="judgment" aria-live="assertive"></strong>
+            <time id="timer">00:00</time>
+          </div>
+          <div class="progress-track" aria-label="曲目进度"><div id="progressBar"></div></div>
+          <div id="notation" class="notation" aria-label="简谱音符轨道"></div>
+        </div>
+
+        <div id="keyboard" class="keyboard" aria-label="三音区钢琴键盘"></div>
+        <p class="play-tip">键盘或点击圆形按键均可演奏</p>
+      </section>
+
+      <div id="audioGate" class="overlay active">
+        <div class="dialog panel gate-dialog">
+          <span class="gate-note">♪</span>
+          <h2>准备好了吗？</h2>
+          <p>点击这里或按任意演奏键启用原创钢琴音色</p>
+          <small>这次操作不会计入第一个音符</small>
+        </div>
+      </div>
+
+      <div id="countdown" class="overlay hidden" aria-live="assertive"><strong>3</strong></div>
+
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="dialog panel">
+          <p class="eyebrow">TAKE A BREATH</p><h2>已暂停</h2>
+          <button id="resumeButton" class="primary-button" type="button">继续</button>
+          <button id="pauseRestartButton" class="secondary-button" type="button">重新开始</button>
+          <button id="pauseHomeButton" class="quiet-button" type="button">返回选曲</button>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="overlay hidden">
+        <div class="dialog result-card panel">
+          <p class="eyebrow">SONG COMPLETE</p>
+          <div id="grade" class="grade">S</div>
+          <h2 id="resultTitle">演奏完成</h2>
+          <div id="resultStats" class="result-stats"></div>
+          <button id="replayButton" class="primary-button" type="button">再来一次</button>
+          <button id="resultHomeButton" class="secondary-button" type="button">返回选曲</button>
+        </div>
+      </div>
+      <div id="milestone" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <noscript>EasyTap 需要启用 JavaScript 才能运行。</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
