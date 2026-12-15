@@ -4,7 +4,7 @@ Building Agentic AI Products with Vibe Coding · Great Bay University
 
 Public course hub: https://gbu-gec019f.github.io/
 
-The site lists work from 15 groups (G01–G15) and links to student-owned portfolios. Each group project keeps its own source repository. A website listing is published after instructor/TA review; it is not a grade or a substitute for assignment-specific evidence requirements.
+The site lists work from 17 groups (G01–G17) and links to student-owned portfolios. Each group project keeps its own source repository. A website listing is published after instructor/TA review; it is not a grade or a substitute for assignment-specific evidence requirements.
 
 ## Update the website
 
@@ -30,3 +30,7 @@ Open http://127.0.0.1:8000/. Stop with Ctrl+C. The site has no frontend packages
 Repository Settings → Pages → Source: **GitHub Actions**. The included workflow validates listings on PRs and pushes to `main`/`dev`, and publishes `main` only. The builder copies an explicit public-file allowlist into `dist`; development documents and course files are excluded.
 
 Instructor/TAs should review all public text and outbound links before merging. GitHub checks validate format, not correctness, authorship, link availability, or grades. GitHub access on the campus network has not been verified; contact the teaching team for an approved alternative if access is blocked.
+
+## Languages
+
+English: `index.html`. 简体中文: `zh.html`. The header language buttons preserve the selected group and search. Shared catalog data and filtering are identical in both languages. Optional `title_zh` and `summary_zh` fields supply reviewed Chinese project text; without them the original student text is retained. The existing linked Fall 2026 highlights are preserved in their original edition.

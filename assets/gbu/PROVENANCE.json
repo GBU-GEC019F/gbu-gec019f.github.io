@@ -1,0 +1,20 @@
+{
+  "showcase-cover.png": {
+    "source": "Final_Presentation_Template_CN.pptx",
+    "archive_path": "ppt/media/image1.png",
+    "kind": "instructor-provided original",
+    "processing": "extracted unchanged; responsive CSS placement only"
+  },
+  "course-logo.png": {
+    "source": "Final_Presentation_Template_CN.pptx",
+    "archive_path": "ppt/media/image2.png",
+    "kind": "instructor-provided original",
+    "processing": "extracted unchanged; responsive CSS placement only"
+  },
+  "campus-line-art.png": {
+    "source": "Final_Presentation_Template_CN.pptx",
+    "archive_path": "ppt/media/image3.png",
+    "kind": "instructor-provided original",
+    "processing": "extracted unchanged; responsive CSS placement only"
+  }
+}

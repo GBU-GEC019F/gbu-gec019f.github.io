@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-GROUPS = [f"G{i:02d}" for i in range(1, 16)]
+GROUPS = [f"G{i:02d}" for i in range(1, 18)]
 LEGACY_SESSION = "fall-2026"
 
 
@@ -39,16 +39,19 @@ def url(record, key, required=False, github=False):
 def validate(record, kind):
     if not isinstance(record, dict):
         raise ValueError("record must be a JSON object")
-    allowed = {"id", "group", "title", "summary", "repository", "demo", "submission", "tags", "session"} if kind == "projects" else {"id", "name", "github", "website", "session"}
+    allowed = {"id", "group", "title", "summary", "repository", "demo", "submission", "tags", "session", "title_zh", "summary_zh"} if kind == "projects" else {"id", "name", "github", "website", "session"}
     if set(record) - allowed:
         raise ValueError(f"Unexpected fields: {sorted(set(record) - allowed)}")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", text(record, "id", 80)):
         raise ValueError("id must be a lowercase URL-safe identifier")
     if kind == "projects":
         if record.get("group") not in GROUPS:
-            raise ValueError("group must be G01 through G15")
+            raise ValueError("group must be G01 through G17")
         text(record, "title", 100)
         text(record, "summary", 500)
+        for key, maximum in (("title_zh", 100), ("summary_zh", 500)):
+            if key in record:
+                text(record, key, maximum)
         url(record, "repository", required=True, github=True)
         url(record, "demo")
         url(record, "submission", required=True, github=True)
@@ -93,11 +96,14 @@ def build():
     destination = ROOT / "dist"
     destination.mkdir(exist_ok=True)
     # Explicit allowlist: course materials and development documents never enter Pages.
-    for filename in ("index.html", "styles.css", "app.js"):
+    for filename in ("index.html", "zh.html", "styles.css", "app.js"):
         shutil.copyfile(ROOT / filename, destination / filename)
     (destination / "assets/fonts").mkdir(parents=True, exist_ok=True)
     for filename in ("Newsreader.ttf", "OFL.txt"):
         shutil.copyfile(ROOT / "assets/fonts" / filename, destination / "assets/fonts" / filename)
+    (destination / "assets/gbu").mkdir(parents=True, exist_ok=True)
+    for filename in ("course-logo.png", "showcase-cover.png", "campus-line-art.png"):
+        shutil.copyfile(ROOT / "assets/gbu" / filename, destination / "assets/gbu" / filename)
     (destination / "data").mkdir(exist_ok=True)
     (destination / "data/catalog.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (destination / "templates").mkdir(exist_ok=True)
