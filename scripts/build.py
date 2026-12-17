@@ -70,6 +70,38 @@ def validate(record, kind):
     return dict(record, session=session_id(record.get("session", LEGACY_SESSION)))
 
 
+def group_directory():
+    path = ROOT / "data/group-directory.json"
+    if not path.exists():
+        return []
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(rows, list):
+        raise ValueError("group directory must be an array")
+    seen = set()
+    for row in rows:
+        if set(row) != {"group", "session", "name", "projects"}:
+            raise ValueError("Unexpected group directory fields")
+        key = (session_id(row["session"]), row["group"])
+        if row["group"] not in GROUPS or key in seen:
+            raise ValueError("Invalid or duplicate directory group")
+        seen.add(key)
+        text(row, "name", 100)
+        if not isinstance(row["projects"], list) or not row["projects"]:
+            raise ValueError("Directory groups need a project or explicit pending entry")
+        for project in row["projects"]:
+            if set(project) != {"title", "title_zh", "summary", "summary_zh", "repository", "demo", "stage"}:
+                raise ValueError("Unexpected directory project fields")
+            for field, maximum in (("title",100),("title_zh",100),("summary",500),("summary_zh",500)):
+                text(project, field, maximum)
+            if project["stage"] not in {"course", "prototype", "planned"}:
+                raise ValueError("Invalid directory project stage")
+            url(project, "repository", github=True, required=project["stage"] != "planned")
+            url(project, "demo")
+            if project["stage"] == "planned" and (project["repository"] or project["demo"]):
+                raise ValueError("Pending directory records must not imply published links")
+    return rows
+
+
 def catalog():
     session = json.loads((ROOT / "data/session.json").read_text(encoding="utf-8"))
     session_id(session.get("id"))
@@ -78,7 +110,7 @@ def catalog():
     url(session, "team_url", required=True, github=True)
     if session["team_url"] != f"https://github.com/orgs/{session['organization']}/teams/{session['team']}":
         raise ValueError("team_url must match the configured organization and team")
-    data = {"session": session, "groups": GROUPS, "projects": [], "students": []}
+    data = {"session": session, "groups": GROUPS, "projects": [], "students": [], "group_directory": group_directory()}
     for kind in ("projects", "students"):
         seen = set()
         for path in sorted((ROOT / "data" / kind).glob("*.json")):
@@ -122,7 +154,10 @@ def build():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
     (destination / ".nojekyll").touch()
-    print(f"Built {len(data['projects'])} projects, {len(data['students'])} portfolios, {len(GROUPS)} groups")
+    directory = [p for g in data['group_directory'] if g['session'] == data['session']['id'] for p in g['projects']]
+    linked = sum(bool(p['repository']) for p in directory)
+    print(f"Built {len(data['projects'])} submission listings, {len(data['students'])} portfolios, "
+          f"{len(GROUPS)} groups; directory: {linked} linked projects, {len(directory)-linked} pending")
 
 
 if __name__ == "__main__":

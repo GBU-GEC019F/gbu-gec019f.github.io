@@ -19,6 +19,7 @@ jobs:
         run: |
           python3 scripts/test_sessions.py
           python3 scripts/test_bilingual.py
+          python3 scripts/test_directory.py
       - name: Validate and build public listings
         run: python3 scripts/build.py
       - uses: actions/upload-pages-artifact@v4

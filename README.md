@@ -34,3 +34,7 @@ Instructor/TAs should review all public text and outbound links before merging. 
 ## Languages
 
 English: `index.html`. 简体中文: `zh.html`. The header language buttons preserve the selected group and search. Shared catalog data and filtering are identical in both languages. Optional `title_zh` and `summary_zh` fields supply reviewed Chinese project text; without them the original student text is retained. The existing linked Fall 2026 highlights are preserved in their original edition.
+
+## Fall 2026 group directory
+
+`data/group-directory.json` represents all 17 groups, using the roster row order for website IDs G01–G17 (these are catalog IDs, not AILab team IDs). Named group entries include verified public repositories and author-published website URLs where available. Earlier course projects, current prototypes and project directions awaiting links are labeled separately. Directory entries are discovery links, not submitted or graded versions; exact-commit project submissions remain in `data/projects/`. Personal work belongs in `data/students/`. Do not infer project ownership from an unchanged instructor-sample fork or an unrelated personal repository. Missing links remain explicit.

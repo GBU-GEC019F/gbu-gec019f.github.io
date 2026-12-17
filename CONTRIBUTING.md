@@ -32,3 +32,7 @@ To change or remove a listing, open a PR editing or removing its JSON record. If
 ## Optional Chinese project text
 
 Add `title_zh` and `summary_zh` for reviewed Simplified Chinese versions of your project title and description. Omit these fields if unavailable; the Chinese page displays the original text. Keep JSON keys, group IDs, session IDs, branch names and URLs unchanged. 中文发布指南见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md).
+
+## Group directory updates
+
+The teaching team maintains `data/group-directory.json` for the 17 named Fall 2026 groups. A directory link identifies a public project, not an assignment submission. Submit corrections with the group name, repository and actual project website URL; retain clear prototype/earlier-project labels. A missing website is valid. Use the exact-commit listing above for assignment submissions.

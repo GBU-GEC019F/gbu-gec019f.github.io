@@ -1,0 +1,274 @@
+[
+  {
+    "group": "G01",
+    "session": "fall-2026",
+    "name": "Vibe Coding Project Group",
+    "projects": [
+      {
+        "title": "GBU World",
+        "title_zh": "GBU World",
+        "summary": "A proposed interactive GBU campus tour. The team repository and website links are still to be confirmed.",
+        "summary_zh": "拟开发交互式校园导览；小组仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  },
+  {
+    "group": "G02",
+    "session": "fall-2026",
+    "name": "FIA",
+    "projects": [
+      {
+        "title": "Echoes of the Buried Relic",
+        "title_zh": "遗迹回声",
+        "summary": "A third-person browser treasure-hunting game from the earlier course project. The final Silicon Civilization 2 repository is still to be confirmed.",
+        "summary_zh": "前期课程项目：第三人称浏览器寻宝游戏。期末项目“硅基文明 2”的仓库链接待确认。",
+        "repository": "https://github.com/everay666/vibecoding_FIA",
+        "demo": "https://everay666.github.io/vibecoding_FIA/",
+        "stage": "course"
+      }
+    ]
+  },
+  {
+    "group": "G03",
+    "session": "fall-2026",
+    "name": "Kizuna AI",
+    "projects": [
+      {
+        "title": "GBU Process Copilot",
+        "title_zh": "GBU 劳动时管理平台",
+        "summary": "A prototype for activity applications, sign-ups, attendance and staff-reviewed service-hour records.",
+        "summary_zh": "活动申报、报名、签到与劳动时记录管理原型，记录由工作人员审核。",
+        "repository": "https://github.com/Diolch/GBU_Process_Copilot",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G04",
+    "session": "fall-2026",
+    "name": "VibeFlow",
+    "projects": [
+      {
+        "title": "GBU Together",
+        "title_zh": "GBU 同行",
+        "summary": "A campus information and peer-support community prototype. Demo interactions stay in each visitor’s browser.",
+        "summary_zh": "校园信息与同伴互助社区原型；演示交互保存在各自浏览器中。",
+        "repository": "https://github.com/JDVANCE9112001/gbu-together-community",
+        "demo": "https://jdvance9112001.github.io/gbu-together-community/",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G05",
+    "session": "fall-2026",
+    "name": "Kobe viding",
+    "projects": [
+      {
+        "title": "KOBE AIRWAYS",
+        "title_zh": "KOBE AIRWAYS · 坠机航班",
+        "summary": "An earlier course project: a browser-based 3D narrative game. The More Convenient GBU project links are still to be confirmed.",
+        "summary_zh": "前期课程项目：浏览器 3D 叙事游戏。“More Convenient GBU”项目链接待确认。",
+        "repository": "https://github.com/CuBernie/groupwork-1",
+        "demo": "https://cubernie.github.io/groupwork-1/",
+        "stage": "course"
+      }
+    ]
+  },
+  {
+    "group": "G06",
+    "session": "fall-2026",
+    "name": "vibe code",
+    "projects": [
+      {
+        "title": "Smart Learning Assistant for Students",
+        "title_zh": "学生智能学习助手",
+        "summary": "Proposed learning-assistant work using Introduction to Computer Science as its starting course. Group repository and website links are still to be confirmed.",
+        "summary_zh": "拟以计算机科学导论为起点开发学习助手；小组仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  },
+  {
+    "group": "G07",
+    "session": "fall-2026",
+    "name": "Pulse开发与维护",
+    "projects": [
+      {
+        "title": "GBU Pulse – Live Classroom",
+        "title_zh": "GBU Pulse · 课堂互动",
+        "summary": "Course project direction: live classroom activities and class-response collection. Public project links are still to be confirmed.",
+        "summary_zh": "课程项目方向：课堂互动与反馈收集；公开项目链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  },
+  {
+    "group": "G08",
+    "session": "fall-2026",
+    "name": "vibe coding五里香",
+    "projects": [
+      {
+        "title": "Silicon Civilization",
+        "title_zh": "硅基文明",
+        "summary": "A multi-agent experiment framework with scenario plugins, a space-station evacuation workbench, logs and replay. Requires local setup.",
+        "summary_zh": "多智能体实验框架，包含场景插件、空间站撤离研究工作台、日志与回放；需本地部署。",
+        "repository": "https://github.com/xiaole1173/silicon-civilization",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G09",
+    "session": "fall-2026",
+    "name": "NULL 5",
+    "projects": [
+      {
+        "title": "TeamWork LaneKeeper",
+        "title_zh": "TeamWork LaneKeeper · 小组作业管家",
+        "summary": "Breaks assignment requirements into tasks, clarifies ownership and handoffs, and supports human-confirmed group coordination.",
+        "summary_zh": "将作业要求拆成子任务，明确负责人和交接边界，支持小组确认分工与协作。",
+        "repository": "https://github.com/windymaker/TeamWork-LaneKeeper",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G10",
+    "session": "fall-2026",
+    "name": "奶龙 Vibe 编码局",
+    "projects": [
+      {
+        "title": "CampusLoop",
+        "title_zh": "CampusLoop · 校园信息港",
+        "summary": "Lost-and-found, secondhand listings and a message wall. This front-end prototype stores demo data in each visitor’s browser.",
+        "summary_zh": "失物招领、二手市场与留言墙；当前为前端原型，演示数据保存在各自浏览器中。",
+        "repository": "https://github.com/Espoirdre/CampusLoop",
+        "demo": "https://espoirdre.github.io/CampusLoop/",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G11",
+    "session": "fall-2026",
+    "name": "vibe coding group",
+    "projects": [
+      {
+        "title": "NewBurn",
+        "title_zh": "初燃",
+        "summary": "A classroom software prototype demonstrating states, prompts and event logs for an early-fire assistance concept. Requires local setup.",
+        "summary_zh": "家庭初期火灾辅助提示概念的软件演示原型，展示状态、提示和事件日志；需本地部署。",
+        "repository": "https://github.com/Franxisfranxis/NewBurn",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G12",
+    "session": "fall-2026",
+    "name": "农夫",
+    "projects": [
+      {
+        "title": "Campus Radar",
+        "title_zh": "湾觅 Campus Radar",
+        "summary": "Proposed campus-event discovery from email, with event times and announcement links. The matching repository and website are still to be confirmed.",
+        "summary_zh": "拟从校园邮件整理活动时间、公告与报名信息；对应仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  },
+  {
+    "group": "G13",
+    "session": "fall-2026",
+    "name": "AILab Team",
+    "projects": [
+      {
+        "title": "Project details to be confirmed",
+        "title_zh": "项目详情待确认",
+        "summary": "Project title, repository and website links are still to be confirmed.",
+        "summary_zh": "项目名称、仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  },
+  {
+    "group": "G14",
+    "session": "fall-2026",
+    "name": "Daoguan",
+    "projects": [
+      {
+        "title": "Car Racing Game",
+        "title_zh": "Car · 赛车游戏",
+        "summary": "An earlier Week 05/07 group project: a browser 3D racing game adapted from APEX FORMULA 2026. The Teamwork Manager project links are still to be confirmed.",
+        "summary_zh": "前期 Week 05/07 小组项目：基于 APEX FORMULA 2026 改编的浏览器 3D 赛车游戏。Teamwork Manager 项目链接待确认。",
+        "repository": "https://github.com/smiledcell/car",
+        "demo": "",
+        "stage": "course"
+      }
+    ]
+  },
+  {
+    "group": "G15",
+    "session": "fall-2026",
+    "name": "Super Hyper Ultra Trump Intelligence",
+    "projects": [
+      {
+        "title": "The Night Hotel",
+        "title_zh": "永夜旅馆",
+        "summary": "An earlier Week 05/07 group project: a first-person browser horror game. Contains jump scares and sudden audio; keyboard and mouse required.",
+        "summary_zh": "前期 Week 05/07 小组项目：第一人称恐怖游戏，含惊吓与突发音效，需要键盘和鼠标。",
+        "repository": "https://github.com/luze-111/night-hotel",
+        "demo": "https://luze-111.github.io/night-hotel/",
+        "stage": "course"
+      }
+    ]
+  },
+  {
+    "group": "G16",
+    "session": "fall-2026",
+    "name": "closeAI",
+    "projects": [
+      {
+        "title": "GBU MR Campus",
+        "title_zh": "GBU MR Campus · 混合现实校园导览",
+        "summary": "A Unity/PICO mixed-reality campus-model guide prototype. Requires compatible headset hardware; it is not a browser website.",
+        "summary_zh": "基于 Unity/PICO 的校园实体沙盘混合现实导览原型，需要适配头显，暂无浏览器网站。",
+        "repository": "https://github.com/berhbro/GBU_MR_Campus",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ]
+  },
+  {
+    "group": "G17",
+    "session": "fall-2026",
+    "name": "桂花凤梨酥",
+    "projects": [
+      {
+        "title": "Tutoring platform concept",
+        "title_zh": "家教平台构想",
+        "summary": "The meeting notes record a tutoring-platform direction. Project details, repository and website links are still to be confirmed.",
+        "summary_zh": "会议记录中的方向为家教平台；项目详情、仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ]
+  }
+]

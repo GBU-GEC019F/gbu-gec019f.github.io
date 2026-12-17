@@ -5,7 +5,7 @@ const params = new URLSearchParams(location.search);
 let activeGroup = params.get('group') || 'all';
 let catalog;
 el('search').value = params.get('q') || '';
-const messages = {"all": ["All groups", "全部小组"], "group": ["Group ", "小组 "], "published": ["published projects", "个已发布项目"], "none": ["No matching projects.", "没有找到匹配的项目。"], "searchHelp": ["Try a different keyword or group. The collection only includes reviewed, published listings.", "请换个关键词或小组试试。这里只展示已经审核并发布的项目。"], "clear": ["Clear search and show all groups", "清除搜索，显示全部小组"], "first": ["The next idea belongs here.", "这里，等待你的下一个创意。"], "firstGroup": ["{group} is ready for its first project.", "{group} 的第一个项目，等你来发布。"], "emptyAll": ["No projects have been published for {session} yet. When the teaching team reviews your listing, your work will appear here with links to its source and submission version.", "{session}暂时还没有已发布的项目。展示信息经教师或助教审核后，作品及其源码和提交版本链接会出现在这里。"], "emptyGroup": ["No projects have been published for {session} in this group yet. After instructor or TA review, project listings will appear here.", "这个小组在{session}暂时还没有已发布的项目。展示信息经教师或助教审核后，就会出现在这里。"], "join": ["Be part of the collection", "发布你的作品"], "source": ["Source code", "源代码"], "demo": ["Try the demo", "体验演示"], "version": ["Submitted version", "提交版本"], "unavailable": [" unavailable", "暂不可用"], "gallery": ["Project gallery — {session}", "项目展厅 — {session}"], "sessionDescription": ["Projects by the {session} class · {first}–{last}.", "{session}班的小组项目 · {first}–{last}。"], "team": ["{session} class team on GitHub", "GitHub {session}班团队"], "portfolioEmpty": ["The {session} portfolio directory is open for submissions. Publish your personal website, then send a listing for instructor or TA review.", "{session}个人作品主页正在征集中。发布个人网站后，提交主页信息，由教师或助教审核。"], "portfolio": ["Visit portfolio", "访问个人主页"], "collectionError": ["Collection unavailable", "作品列表暂不可用"], "loadError": ["The collection could not load.", "暂时无法加载作品列表。"], "loadHelp": ["Check your connection and try again. You can also browse the project listings in the website repository on GitHub.", "请检查网络后重试，也可以前往 GitHub 网站仓库查看项目记录。"], "retry": ["Try again", "重试"], "browse": ["Browse listing records", "查看项目记录"], "portfolioError": ["Portfolio listings could not load. Try again using the button above.", "暂时无法加载个人主页列表，请点击上方按钮重试。"]};
+const messages = {"all": ["All groups", "全部小组"], "group": ["Group ", "小组 "], "published": ["published projects", "个已发布项目"], "none": ["No matching projects.", "没有找到匹配的项目。"], "searchHelp": ["Try a project title, group name, or a different keyword. Some groups are still collecting their links.", "请尝试项目名称、小组名称或其他关键词；部分小组的链接还在补充中。"], "clear": ["Clear search and show all groups", "清除搜索，显示全部小组"], "first": ["The next idea belongs here.", "这里，等待你的下一个创意。"], "firstGroup": ["{group} is ready for its first project.", "{group} 的第一个项目，等你来发布。"], "emptyAll": ["No projects have been published for {session} yet. When the teaching team reviews your listing, your work will appear here with links to its source and submission version.", "{session}暂时还没有已发布的项目。展示信息经教师或助教审核后，作品及其源码和提交版本链接会出现在这里。"], "emptyGroup": ["No projects have been published for {session} in this group yet. After instructor or TA review, project listings will appear here.", "这个小组在{session}暂时还没有已发布的项目。展示信息经教师或助教审核后，就会出现在这里。"], "join": ["Be part of the collection", "发布你的作品"], "source": ["Source code", "源代码"], "demo": ["Try the demo", "体验演示"], "version": ["Submitted version", "提交版本"], "unavailable": [" unavailable", "暂不可用"], "gallery": ["Project gallery — {session}", "项目展厅 — {session}"], "sessionDescription": ["Projects by the {session} class · {first}–{last}.", "{session}班的小组项目 · {first}–{last}。"], "team": ["{session} class team on GitHub", "GitHub {session}班团队"], "portfolioEmpty": ["The {session} portfolio directory is open for submissions. Publish your personal website, then send a listing for instructor or TA review.", "{session}个人作品主页正在征集中。发布个人网站后，提交主页信息，由教师或助教审核。"], "portfolio": ["Visit portfolio", "访问个人主页"], "collectionError": ["Collection unavailable", "作品列表暂不可用"], "loadError": ["The collection could not load.", "暂时无法加载作品列表。"], "loadHelp": ["Check your connection and try again. You can also browse the project listings in the website repository on GitHub.", "请检查网络后重试，也可以前往 GitHub 网站仓库查看项目记录。"], "retry": ["Try again", "重试"], "browse": ["Browse listing records", "查看项目记录"], "portfolioError": ["Portfolio listings could not load. Try again using the button above.", "暂时无法加载个人主页列表，请点击上方按钮重试。"]};
 function t(key, values = {}) {
   let value = messages[key][isChinese ? 1 : 0];
   for (const [name, replacement] of Object.entries(values)) value = value.replaceAll('{' + name + '}', replacement);
@@ -46,12 +46,18 @@ function empty(title, description, action, href) {
   const a = node('a', action); a.href = href; body.append(a); box.append(body);
   return box;
 }
+function directoryRecords() {
+  return (catalog.group_directory || []).filter(g => g.session === catalog.session.id).flatMap(g =>
+    g.projects.map(p => ({...p, group:g.group, group_name:g.name, session:g.session, directory:true})));
+}
 function renderProjects(syncURL = true) {
   const query = el('search').value.trim().toLowerCase();
-  const records = catalog.projects.filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, ...(p.tags || [])].join(' ').toLowerCase().includes(query));
+  const records = [...catalog.projects, ...directoryRecords()].filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, p.group_name || '', ...(p.tags || [])].join(' ').toLowerCase().includes(query));
   for (const button of el('group-filters').children) button.setAttribute('aria-pressed', String(button.dataset.group === activeGroup));
   el('collection-title').textContent = activeGroup === 'all' ? t('all') : t('group') + activeGroup;
-  el('result-count').textContent = isChinese ? records.length + ' ' + t('published') : records.length + (records.length === 1 ? ' published project' : ' published projects');
+  const linked = records.filter(p => p.repository).length;
+  const pending = records.filter(p => !p.repository).length;
+  el('result-count').textContent = isChinese ? `${linked} 个项目有仓库链接 · ${pending} 项待补充` : `${linked} projects with repository links · ${pending} awaiting links`;
   const list = el('project-list'); list.replaceChildren();
   if (!records.length) {
     if (query) {
@@ -62,13 +68,17 @@ function renderProjects(syncURL = true) {
   }
   for (const p of records) {
     const article = node('article', undefined, 'project');
-    article.append(node('span', p.group, 'group'));
+    const groupLabel = node('span', p.group, 'group'); groupLabel.title = p.group_name || p.group; article.append(groupLabel);
     const main = node('div'); main.append(node('h4', isChinese && p.title_zh ? p.title_zh : p.title));
+    if (p.group_name) main.append(node('div', p.group_name, 'tags'));
+    if (p.stage) main.append(node('div', ({course:['Earlier course project','前期课程项目'], prototype:['Project prototype','项目原型'], planned:['Project direction · links pending','项目方向 · 链接待补充']})[p.stage][isChinese ? 1 : 0], 'tags'));
     if (p.tags?.length) main.append(node('div', p.tags.join(' · '), 'tags'));
     const links = node('div', undefined, 'project-links');
-    links.append(link(t('source'), p.repository));
-    if (p.demo) links.append(link(t('demo'), p.demo));
-    links.append(link(t('version'), p.submission)); main.append(links);
+    if (p.repository) links.append(link(t('source'), p.repository));
+    else links.append(node('span', isChinese ? '仓库链接待补充' : 'Repository link pending'));
+    if (p.demo) links.append(link(isChinese ? '访问项目网站' : 'Project website', p.demo));
+    else if (p.directory) links.append(node('span', isChinese ? '暂无已确认的网站链接' : 'Website link not yet confirmed'));
+    if (p.submission) links.append(link(t('version'), p.submission)); main.append(links);
     article.append(main, node('p', isChinese && p.summary_zh ? p.summary_zh : p.summary)); list.append(article);
   }
   if (syncURL) {
@@ -81,7 +91,7 @@ function renderProjects(syncURL = true) {
 }
 async function load() {
   try {
-    const response = await fetch('data/catalog.json?v=bilingual-17-v1', { cache: 'no-cache' });
+    const response = await fetch('data/catalog.json?v=gallery-20261217', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Catalog request failed');
     catalog = await response.json();
     // Keep this edition available at its own URL when the current class changes.
@@ -96,6 +106,7 @@ async function load() {
     el('group-filters').replaceChildren();
     for (const group of ['all', ...catalog.groups]) {
       const b = node('button', group === 'all' ? t('all') : group); b.type = 'button'; b.dataset.group = group;
+      const info = (catalog.group_directory || []).find(g => g.group === group && g.session === catalog.session.id); if (info) b.setAttribute('aria-label', group + ' · ' + info.name);
       b.addEventListener('click', () => { activeGroup = group; renderProjects(); }); el('group-filters').append(b);
     }
     el('search').disabled = false;
