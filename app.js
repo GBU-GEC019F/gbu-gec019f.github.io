@@ -60,9 +60,15 @@ function renderShowcase(list, query) {
     if (![group.group, group.name, project.title, project.title_zh, project.summary, project.summary_zh].join(' ').toLowerCase().includes(query)) continue;
     const title = language === 'zh' ? project.title_zh : project.title;
     const summary = language === 'zh' ? project.summary_zh : project.summary;
-    const article = node('article', undefined, 'project');
+    const article = node('article', undefined, 'project showcase-card');
     const number = String(project.number).padStart(2, '0');
-    article.append(node('span', number, 'group'));
+    const posterPath = 'assets/showcase/' + number + '.webp';
+    const poster = node('img', undefined, 'showcase-poster');
+    poster.src = posterPath;
+    poster.alt = isChinese ? title + ' 项目海报' : title + ' project poster';
+    poster.loading = 'lazy';
+    poster.decoding = 'async';
+    article.append(poster, node('span', number, 'group'));
     const main = node('div');
     main.append(node('div', group.name, 'tags'), node('h4', title));
     const details = node('details');
@@ -72,6 +78,9 @@ function renderShowcase(list, query) {
       isGitHubPages(p.demo));
     if (submitted) details.append(link(isChinese ? '访问项目网站' : 'Open project website', submitted.demo));
     else details.append(node('p', isChinese ? '项目网站待小组提交。' : 'Awaiting the team’s project website.'));
+    const posterLink = node('a', isChinese ? '打开项目海报' : 'Open project poster');
+    posterLink.href = posterPath;
+    details.append(posterLink);
     main.append(details);
     article.append(main, node('p', summary));
     list.append(article);
@@ -112,6 +121,7 @@ function renderProjects(syncURL = true) {
   const pending = records.filter(p => !p.repository).length;
   el('result-count').textContent = isChinese ? `${linked} 个项目有仓库链接 · ${pending} 项待补充` : `${linked} projects with repository links · ${pending} awaiting links`;
   const list = el('project-list'); list.replaceChildren();
+  list.classList.toggle('showcase-grid', hasShowcase);
   renderShowcase(list, query);
   if (hasShowcase) {
     const count = list.children.length;
@@ -155,6 +165,7 @@ async function load() {
     // Keep this edition available at its own URL when the current class changes.
     const showHighlights = catalog.session.id === 'fall-2026';
     el('highlights').hidden = !showHighlights;
+    el('showcase-hero').hidden = !showHighlights;
     document.querySelector('nav a[href="#highlights"]').hidden = !showHighlights;
     if (!catalog.session?.id || !catalog.session?.label || !Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
     el('gallery-title').textContent = t('gallery', {session:sessionLabel()});
@@ -191,4 +202,20 @@ window.addEventListener('popstate', () => {
   if (!catalog) return;
   const p = new URLSearchParams(location.search); activeGroup = resolveGroup(p.get('group')); el('search').value = p.get('q') || ''; renderProjects(false);
 });
+const opening = document.querySelector('.showcase-art video');
+if (opening && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const stop = () => { opening.pause(); opening.hidden = true; };
+    opening.addEventListener('ended', stop, {once:true});
+    opening.addEventListener('error', stop, {once:true});
+    opening.addEventListener('timeupdate', () => {
+      if (opening.currentTime >= 3) stop();
+    });
+    opening.src = 'assets/showcase/opening.webm';
+    opening.play().then(() => { opening.hidden = false; }).catch(stop);
+  }, {threshold:0.35});
+  observer.observe(opening.parentElement);
+}
 load();
