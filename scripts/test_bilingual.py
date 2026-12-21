@@ -41,10 +41,11 @@ class BilingualTests(unittest.TestCase):
             self.assertEqual(p.languages[active].get('aria-current'), 'page')
             self.assertEqual(len(p.ids), len(set(p.ids)))
         self.assertEqual(set(en.ids),set(zh.ids))
+        self.assertIn('fall-2026/highlights/?lang=en', en.links)
+        self.assertIn('fall-2026/highlights/', zh.links)
         self.assertIn('fall-2026/highlights/progress.html?lang=en', en.links)
         self.assertIn('fall-2026/highlights/progress.html', zh.links)
         for target in ('#projects','#portfolios','#publish','#highlights',
-                       'fall-2026/highlights/',
                        'fall-2026/highlights/play.html','fall-2026/highlights/reflections.html',
                        '#portfolio-guide','#publish'):
             self.assertIn(target,en.links)
