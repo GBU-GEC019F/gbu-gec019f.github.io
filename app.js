@@ -72,7 +72,6 @@ function renderShowcase(list, query) {
       isGitHubPages(p.demo));
     if (submitted) details.append(link(isChinese ? '访问项目网站' : 'Open project website', submitted.demo));
     else details.append(node('p', isChinese ? '项目网站待小组提交。' : 'Awaiting the team’s project website.'));
-    details.append(link(isChinese ? '提交 GitHub Pages 链接' : 'Submit the GitHub Pages link', '#publish'));
     main.append(details);
     article.append(main, node('p', summary));
     list.append(article);
@@ -105,7 +104,8 @@ function resolveGroup(value) {
 }
 function renderProjects(syncURL = true) {
   const query = el('search').value.trim().toLowerCase();
-  const records = [...catalog.projects, ...directoryRecords()].filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, p.group_name || '', ...(p.tags || [])].join(' ').toLowerCase().includes(query));
+  const hasShowcase = (catalog.group_directory || []).some(group => group.session === catalog.session.id && group.showcase);
+  const records = (hasShowcase ? [] : [...catalog.projects, ...directoryRecords()]).filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, p.group_name || '', ...(p.tags || [])].join(' ').toLowerCase().includes(query));
   for (const button of el('group-filters').children) button.setAttribute('aria-pressed', String(button.dataset.group === activeGroup));
   el('collection-title').textContent = activeGroup === 'all' ? t('all') : t('group') + publicGroupLabel(activeGroup);
   const linked = records.filter(p => p.repository).length;
@@ -113,6 +113,10 @@ function renderProjects(syncURL = true) {
   el('result-count').textContent = isChinese ? `${linked} 个项目有仓库链接 · ${pending} 项待补充` : `${linked} projects with repository links · ${pending} awaiting links`;
   const list = el('project-list'); list.replaceChildren();
   renderShowcase(list, query);
+  if (hasShowcase) {
+    const count = list.children.length;
+    el('result-count').textContent = isChinese ? `${count} 个展示项目` : `${count} showcase project${count === 1 ? '' : 's'}`;
+  }
   if (!records.length && !list.children.length) {
     if (query) {
       const box = empty(t('none'), t('searchHelp'), t('clear'), '#projects');
