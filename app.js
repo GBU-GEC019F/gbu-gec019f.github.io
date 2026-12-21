@@ -72,7 +72,7 @@ function renderShowcase(list, query) {
     const main = node('div');
     main.append(node('div', group.name, 'tags'), node('h4', title));
     const details = node('details');
-    details.append(node('summary', isChinese ? '点击查看详情' : 'Click for details'));
+    details.append(node('summary', isChinese ? '点击查看详情' : 'Click for details'), node('p', summary));
     const submitted = catalog.projects.find(p => p.session === group.session && p.group === group.group &&
       [p.title, p.title_zh].some(name => name && [project.title, project.title_zh].includes(name)) &&
       isGitHubPages(p.demo));
@@ -82,7 +82,7 @@ function renderShowcase(list, query) {
     posterLink.href = posterPath;
     details.append(posterLink);
     main.append(details);
-    article.append(main, node('p', summary));
+    article.append(main);
     list.append(article);
   }
 }
