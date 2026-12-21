@@ -202,20 +202,28 @@ window.addEventListener('popstate', () => {
   if (!catalog) return;
   const p = new URLSearchParams(location.search); activeGroup = resolveGroup(p.get('group')); el('search').value = p.get('q') || ''; renderProjects(false);
 });
-const opening = document.querySelector('.showcase-art video');
-if (opening && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    const stop = () => { opening.pause(); opening.hidden = true; };
-    opening.addEventListener('ended', stop, {once:true});
-    opening.addEventListener('error', stop, {once:true});
-    opening.addEventListener('timeupdate', () => {
-      if (opening.currentTime >= 3) stop();
-    });
-    opening.src = 'assets/showcase/opening.webm';
-    opening.play().then(() => { opening.hidden = false; }).catch(stop);
-  }, {threshold:0.35});
-  observer.observe(opening.parentElement);
+function playShowcaseOpening() {
+  const hero = el('showcase-hero');
+  const opening = hero.querySelector('video');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (hero.hidden || location.hash || window.scrollY || navigation?.type === 'back_forward' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const listeners = new AbortController();
+  const stop = () => {
+    listeners.abort();
+    opening.pause();
+    opening.hidden = true;
+  };
+  const options = {once: true, signal: listeners.signal};
+  window.addEventListener('scroll', stop, options);
+  document.addEventListener('click', stop, options);
+  opening.addEventListener('ended', stop, options);
+  opening.addEventListener('error', stop, options);
+  opening.src = 'assets/showcase/opening.webm';
+  opening.play().then(() => {
+    if (!listeners.signal.aborted) opening.hidden = false;
+  }).catch(stop);
 }
+window.addEventListener('load', playShowcaseOpening, {once: true});
 load();
