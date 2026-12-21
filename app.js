@@ -76,7 +76,8 @@ function renderShowcase(list, query) {
     const submitted = catalog.projects.find(p => p.session === group.session && p.group === group.group &&
       [p.title, p.title_zh].some(name => name && [project.title, project.title_zh].includes(name)) &&
       isGitHubPages(p.demo));
-    if (submitted) details.append(link(isChinese ? '访问项目网站' : 'Open project website', submitted.demo));
+    const website = isGitHubPages(project.website) ? project.website : submitted?.demo;
+    if (website) details.append(link(isChinese ? '访问项目网站' : 'Open project website', website));
     else details.append(node('p', isChinese ? '项目网站待小组提交。' : 'Awaiting the team’s project website.'));
     const posterLink = node('a', isChinese ? '打开项目海报' : 'Open project poster');
     posterLink.href = posterPath;
