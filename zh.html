@@ -7,7 +7,14 @@
   <meta name="theme-color" content="#ffffff">
   <title>GBU GEC019F — 课程与学生作品</title>
   <link rel="stylesheet" href="styles.css?v=showcase-posters-1">
-  <script src="app.js?v=course-links-4" defer></script>
+  <style>.showcase-opening .showcase-art img { visibility: hidden; }</style>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('showcase-opening');
+    }
+  </script>
+  <script src="app.js?v=showcase-play-through-5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到正文</a>
