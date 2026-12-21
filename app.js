@@ -52,7 +52,9 @@ function directoryRecords() {
 }
 function renderShowcase(list, query) {
   const language = isChinese ? 'zh' : 'en';
-  for (const group of catalog.group_directory || []) {
+  const groups = (catalog.group_directory || []).filter(group => group.showcase);
+  groups.sort((a, b) => a.showcase.number - b.showcase.number);
+  for (const group of groups) {
     const project = group.showcase;
     if (!project || group.session !== catalog.session.id || (activeGroup !== 'all' && activeGroup !== group.group)) continue;
     if (![group.group, group.name, project.title, project.title_zh, project.summary, project.summary_zh].join(' ').toLowerCase().includes(query)) continue;
