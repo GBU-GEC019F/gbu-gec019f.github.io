@@ -206,24 +206,21 @@ window.addEventListener('popstate', () => {
 function playShowcaseOpening() {
   const hero = el('showcase-hero');
   const opening = hero.querySelector('video');
-  const navigation = performance.getEntriesByType('navigation')[0];
-  if (hero.hidden || location.hash || window.scrollY || navigation?.type === 'back_forward' ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const listeners = new AbortController();
+  const page = document.documentElement;
+  if (!page.classList.contains('showcase-opening')) return;
   const stop = () => {
-    listeners.abort();
-    opening.pause();
     opening.hidden = true;
+    page.classList.remove('showcase-opening');
   };
-  const options = {once: true, signal: listeners.signal};
-  window.addEventListener('scroll', stop, options);
-  document.addEventListener('click', stop, options);
-  opening.addEventListener('ended', stop, options);
-  opening.addEventListener('error', stop, options);
+  if (hero.hidden || location.hash || window.scrollY) {
+    stop();
+    return;
+  }
+  opening.addEventListener('ended', stop, {once: true});
+  opening.addEventListener('error', stop, {once: true});
   opening.src = 'assets/showcase/opening.webm';
   opening.play().then(() => {
-    if (!listeners.signal.aborted) opening.hidden = false;
+    if (page.classList.contains('showcase-opening')) opening.hidden = false;
   }).catch(stop);
 }
 window.addEventListener('load', playShowcaseOpening, {once: true});
