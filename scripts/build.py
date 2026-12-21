@@ -78,14 +78,25 @@ def group_directory():
     if not isinstance(rows, list):
         raise ValueError("group directory must be an array")
     seen = set()
+    showcase_numbers = set()
     for row in rows:
-        if set(row) != {"group", "session", "name", "projects"}:
+        if set(row) - {"showcase"} != {"group", "session", "name", "projects"}:
             raise ValueError("Unexpected group directory fields")
         key = (session_id(row["session"]), row["group"])
         if row["group"] not in GROUPS or key in seen:
             raise ValueError("Invalid or duplicate directory group")
         seen.add(key)
         text(row, "name", 100)
+        if "showcase" in row:
+            showcase = row["showcase"]
+            if set(showcase) != {"number", "title", "title_zh", "summary", "summary_zh"}:
+                raise ValueError("Unexpected showcase fields")
+            number = showcase["number"]
+            if type(number) is not int or not 1 <= number <= len(GROUPS) or (key[0], number) in showcase_numbers:
+                raise ValueError("Invalid or duplicate showcase number")
+            showcase_numbers.add((key[0], number))
+            for field in ("title", "title_zh", "summary", "summary_zh"):
+                text(showcase, field, 500 if field.startswith("summary") else 100)
         if not isinstance(row["projects"], list) or not row["projects"]:
             raise ValueError("Directory groups need a project or explicit pending entry")
         for project in row["projects"]:

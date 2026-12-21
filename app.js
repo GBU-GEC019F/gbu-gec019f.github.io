@@ -50,6 +50,42 @@ function directoryRecords() {
   return (catalog.group_directory || []).filter(g => g.session === catalog.session.id).flatMap(g =>
     g.projects.map(p => ({...p, group:g.group, group_name:g.name, session:g.session, directory:true})));
 }
+function renderShowcase(list, query) {
+  const language = isChinese ? 'zh' : 'en';
+  const groups = (catalog.group_directory || []).filter(group => group.showcase);
+  groups.sort((a, b) => a.showcase.number - b.showcase.number);
+  for (const group of groups) {
+    const project = group.showcase;
+    if (!project || group.session !== catalog.session.id || (activeGroup !== 'all' && activeGroup !== group.group)) continue;
+    if (![group.group, group.name, project.title, project.title_zh, project.summary, project.summary_zh].join(' ').toLowerCase().includes(query)) continue;
+    const title = language === 'zh' ? project.title_zh : project.title;
+    const summary = language === 'zh' ? project.summary_zh : project.summary;
+    const article = node('article', undefined, 'project');
+    const number = String(project.number).padStart(2, '0');
+    article.append(node('span', number, 'group'));
+    const main = node('div');
+    main.append(node('div', group.name, 'tags'), node('h4', title));
+    const details = node('details');
+    details.append(node('summary', isChinese ? '点击查看详情' : 'Click for details'));
+    const submitted = catalog.projects.find(p => p.session === group.session && p.group === group.group &&
+      [p.title, p.title_zh].some(name => name && [project.title, project.title_zh].includes(name)) &&
+      isGitHubPages(p.demo));
+    if (submitted) details.append(link(isChinese ? '访问项目网站' : 'Open project website', submitted.demo));
+    else details.append(node('p', isChinese ? '项目网站待小组提交。' : 'Awaiting the team’s project website.'));
+    details.append(link(isChinese ? '提交 GitHub Pages 链接' : 'Submit the GitHub Pages link', '#publish'));
+    main.append(details);
+    article.append(main, node('p', summary));
+    list.append(article);
+  }
+}
+function isGitHubPages(url) {
+  try {
+    const page = new URL(url);
+    return page.protocol === 'https:' && page.hostname.endsWith('.github.io');
+  } catch {
+    return false;
+  }
+}
 function renderProjects(syncURL = true) {
   const query = el('search').value.trim().toLowerCase();
   const records = [...catalog.projects, ...directoryRecords()].filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, p.group_name || '', ...(p.tags || [])].join(' ').toLowerCase().includes(query));
@@ -59,7 +95,8 @@ function renderProjects(syncURL = true) {
   const pending = records.filter(p => !p.repository).length;
   el('result-count').textContent = isChinese ? `${linked} 个项目有仓库链接 · ${pending} 项待补充` : `${linked} projects with repository links · ${pending} awaiting links`;
   const list = el('project-list'); list.replaceChildren();
-  if (!records.length) {
+  renderShowcase(list, query);
+  if (!records.length && !list.children.length) {
     if (query) {
       const box = empty(t('none'), t('searchHelp'), t('clear'), '#projects');
       box.querySelector('a').addEventListener('click', event => { event.preventDefault(); activeGroup = 'all'; el('search').value = ''; renderProjects(); el('search').focus(); });
@@ -91,7 +128,7 @@ function renderProjects(syncURL = true) {
 }
 async function load() {
   try {
-    const response = await fetch('data/catalog.json?v=gallery-20261217', { cache: 'no-cache' });
+    const response = await fetch('data/catalog.json?v=showcase-20261221', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Catalog request failed');
     catalog = await response.json();
     // Keep this edition available at its own URL when the current class changes.
