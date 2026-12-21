@@ -1,51 +1,5 @@
 [
   {
-    "group": "G14",
-    "session": "fall-2026",
-    "name": "Daoguan",
-    "projects": [
-      {
-        "title": "Car Racing Game",
-        "title_zh": "Car · 赛车游戏",
-        "summary": "An earlier Week 05/07 group project: a browser 3D racing game adapted from APEX FORMULA 2026. The Teamwork Manager project links are still to be confirmed.",
-        "summary_zh": "前期 Week 05/07 小组项目：基于 APEX FORMULA 2026 改编的浏览器 3D 赛车游戏。Teamwork Manager 项目链接待确认。",
-        "repository": "https://github.com/smiledcell/car",
-        "demo": "",
-        "stage": "course"
-      }
-    ],
-    "showcase": {
-      "number": 1,
-      "title": "湾边 BaySide",
-      "title_zh": "湾边 BaySide",
-      "summary": "BaySide brings nearby shop reviews and recommendations into one place, starting with restaurants within walking distance. Students can filter by distance, price and taste, read classmates' reviews and leave their own. The project is preparing for closed testing.",
-      "summary_zh": "湾边是校园周边的店铺评价与推荐平台，先把校门外步行可达的餐饮小店收进一个入口，再逐步扩展到奶茶、理发、打印等日常场景。学生可按距离、人均与口味筛选，查看同校同学的真实评价，吃完回到店铺页留一句。当前为内测筹备版。"
-    }
-  },
-  {
-    "group": "G11",
-    "session": "fall-2026",
-    "name": "vibe coding group",
-    "projects": [
-      {
-        "title": "NewBurn",
-        "title_zh": "初燃",
-        "summary": "A classroom software prototype demonstrating states, prompts and event logs for an early-fire assistance concept. Requires local setup.",
-        "summary_zh": "家庭初期火灾辅助提示概念的软件演示原型，展示状态、提示和事件日志；需本地部署。",
-        "repository": "https://github.com/Franxisfranxis/NewBurn",
-        "demo": "",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 2,
-      "title": "初燃",
-      "title_zh": "初燃",
-      "summary": "This software prototype uses simulated temperature, smoke, carbon monoxide and visual cues to assess an early kitchen fire and display and speak suggested next steps. It is designed to help in the first minute and does not replace emergency services.",
-      "summary_zh": "初燃是一台面向家庭厨房初期火灾的纯软件原型：它用模拟的温度、烟雾、CO 与视觉线索判断火情级别，用大字和语音提示用户下一步该做什么——关火、盖锅盖或撤离。它不灭火、不替代 119，只帮助人应对最容易慌乱的第一分钟。"
-    }
-  },
-  {
     "group": "G01",
     "session": "fall-2026",
     "name": "Vibe Coding Project Group",
@@ -66,236 +20,6 @@
       "title_zh": "GBU World",
       "summary": "Explore GBU's campus in a browser. The team used real photos for dormitory façades so prospective students can see how campus buildings fit together before visiting.",
       "summary_zh": "GBU World 是一个可在浏览器里漫游的 3D 校园体验。我们用真实照片做宿舍立面，让无法到校的考生先走一遍校园，看清楼与楼的关系，再逐步补全。"
-    }
-  },
-  {
-    "group": "G10",
-    "session": "fall-2026",
-    "name": "奶龙 Vibe 编码局",
-    "projects": [
-      {
-        "title": "CampusLoop",
-        "title_zh": "CampusLoop · 校园信息港",
-        "summary": "Lost-and-found, secondhand listings and a message wall. This front-end prototype stores demo data in each visitor’s browser.",
-        "summary_zh": "失物招领、二手市场与留言墙；当前为前端原型，演示数据保存在各自浏览器中。",
-        "repository": "https://github.com/Espoirdre/CampusLoop",
-        "demo": "https://espoirdre.github.io/CampusLoop/",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 4,
-      "title": "CampusLoop",
-      "title_zh": "CampusLoop",
-      "summary": "CampusLoop brings lost and found, secondhand listings and a message wall together. Students can post, search by keyword, filter by category and interact.",
-      "summary_zh": "CampusLoop是校园信息互助平台，集失物招领、二手市场与留言墙于一体。通过发布、关键词搜索、分类筛选和互动，让校园消息更便于查找与交流。"
-    }
-  },
-  {
-    "group": "G16",
-    "session": "fall-2026",
-    "name": "closeAI",
-    "projects": [
-      {
-        "title": "GBU MR Campus",
-        "title_zh": "GBU MR Campus · 混合现实校园导览",
-        "summary": "A Unity/PICO mixed-reality campus-model guide prototype. Requires compatible headset hardware; it is not a browser website.",
-        "summary_zh": "基于 Unity/PICO 的校园实体沙盘混合现实导览原型，需要适配头显，暂无浏览器网站。",
-        "repository": "https://github.com/berhbro/GBU_MR_Campus",
-        "demo": "",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 5,
-      "title": "ItemForge",
-      "title_zh": "ItemForge",
-      "summary": "ItemForge helps high-school mathematics teachers generate questions to specification. Multiple models solve them blindly, and an independent check substitutes answers back into the problems. Failed checks can trigger up to three rounds, and approved questions and answers export to HTML.",
-      "summary_zh": "ItemForge 帮助高中数学教师按规格出题。系统让多个模型盲解，再独立求解并逐条回代。未通过时按反馈重出，最多三轮，通过后可将题目和参考答案导出为 HTML。"
-    }
-  },
-  {
-    "group": "G08",
-    "session": "fall-2026",
-    "name": "vibe coding五里香",
-    "projects": [
-      {
-        "title": "Silicon Civilization",
-        "title_zh": "硅基文明",
-        "summary": "A multi-agent experiment framework with scenario plugins, a space-station evacuation workbench, logs and replay. Requires local setup.",
-        "summary_zh": "多智能体实验框架，包含场景插件、空间站撤离研究工作台、日志与回放；需本地部署。",
-        "repository": "https://github.com/xiaole1173/silicon-civilization",
-        "demo": "",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 6,
-      "title": "Silicon Civilization",
-      "title_zh": "硅基文明",
-      "summary": "A replayable, interactive multi-agent experiment. Three AI duty officers negotiate evacuation with limited resources. Separate records of agent behavior and world execution let researchers test rules, permissions and supervision.",
-      "summary_zh": "硅基文明是一个可回放、可干预的多智能体实验台。三个 AI 值班员在有限资源下协商撤离，系统把模型言行与世界执行分开留痕，帮助研究者检验规则、权限与监督能否真正生效。"
-    }
-  },
-  {
-    "group": "G06",
-    "session": "fall-2026",
-    "name": "vibe code",
-    "projects": [
-      {
-        "title": "Smart Learning Assistant for Students",
-        "title_zh": "学生智能学习助手",
-        "summary": "Proposed learning-assistant work using Introduction to Computer Science as its starting course. Group repository and website links are still to be confirmed.",
-        "summary_zh": "拟以计算机科学导论为起点开发学习助手；小组仓库与网站链接待确认。",
-        "repository": "",
-        "demo": "",
-        "stage": "planned"
-      }
-    ],
-    "showcase": {
-      "number": 7,
-      "title": "CatchUp CS101",
-      "title_zh": "CatchUp CS101",
-      "summary": "A Chinese-language CS101 guide for beginners covering computing basics, logic, algorithms, systems and networks. It includes readings, interactive practice and learning profiles.",
-      "summary_zh": "CatchUp CS101 是一个面向初学者的中文 CS101 学习指南，将计算基础、逻辑思维、算法思维、系统思维与网络思维整理成清晰的主题入口，支持概念阅读、交互练习和学习画像，帮助同学从“看懂”走向“会做”。"
-    }
-  },
-  {
-    "group": "G05",
-    "session": "fall-2026",
-    "name": "flybutter",
-    "projects": [
-      {
-        "title": "KOBE AIRWAYS",
-        "title_zh": "KOBE AIRWAYS · 坠机航班",
-        "summary": "An earlier course project: a browser-based 3D narrative game. The More Convenient GBU project links are still to be confirmed.",
-        "summary_zh": "前期课程项目：浏览器 3D 叙事游戏。“More Convenient GBU”项目链接待确认。",
-        "repository": "https://github.com/CuBernie/groupwork-1",
-        "demo": "https://cubernie.github.io/groupwork-1/",
-        "stage": "course"
-      }
-    ],
-    "showcase": {
-      "number": 8,
-      "title": "GBU Navigation",
-      "title_zh": "GBU 导航",
-      "summary": "GBU Navigation collects seven common campus services on a single page, with search, category filters, theme switching and a live clock. It uses a single file with no external dependencies.",
-      "summary_zh": "GBU 导航把校园门户、课程平台与学习测评等 7 个常用入口收进一页，支持搜索、分类筛选、主题切换与实时时钟；单文件、零外部依赖。"
-    }
-  },
-  {
-    "group": "G13",
-    "session": "fall-2026",
-    "name": "AILab Team",
-    "projects": [
-      {
-        "title": "Project details to be confirmed",
-        "title_zh": "项目详情待确认",
-        "summary": "Project title, repository and website links are still to be confirmed.",
-        "summary_zh": "项目名称、仓库与网站链接待确认。",
-        "repository": "",
-        "demo": "",
-        "stage": "planned"
-      }
-    ],
-    "showcase": {
-      "number": 9,
-      "title": "GBU AI Lab",
-      "title_zh": "GBU AI Lab",
-      "summary": "AILab supports online coding, model use, homework submission and group collaboration. The team added instructor and administrator roles, class-specific homework management and a feedback channel with anonymous submissions and reply lookup.",
-      "summary_zh": "AILab 让学生在线编程、使用模型、提交作业并组队协作。本组新增任课教师角色和管理员分级，支持多名教师分班授课、按班管理作业，并为师生提供可匿名提交、查询回复的反馈渠道。"
-    }
-  },
-  {
-    "group": "G12",
-    "session": "fall-2026",
-    "name": "AIGC / 农夫",
-    "projects": [
-      {
-        "title": "Campus Radar",
-        "title_zh": "湾觅 Campus Radar",
-        "summary": "Proposed campus-event discovery from email, with event times and announcement links. The matching repository and website are still to be confirmed.",
-        "summary_zh": "拟从校园邮件整理活动时间、公告与报名信息；对应仓库与网站链接待确认。",
-        "repository": "",
-        "demo": "",
-        "stage": "planned"
-      }
-    ],
-    "showcase": {
-      "number": 10,
-      "title": "BAYMUSE",
-      "title_zh": "BAYMUSE",
-      "summary": "BAYMUSE turns campus messages into events with clear times, locations and conditions. You can check the source message, approve an event for your calendar and get updates when it changes.",
-      "summary_zh": "不用再翻遍邮箱和群聊。BAYMUSE 把校园通知整理成事项，时间、地点和条件一目了然，还能回到原消息核对；你确认后加入日程，有变化会提醒你。"
-    }
-  },
-  {
-    "group": "G04",
-    "session": "fall-2026",
-    "name": "VibeFlow",
-    "projects": [
-      {
-        "title": "GBU Together",
-        "title_zh": "GBU 同行",
-        "summary": "A campus information and peer-support community prototype. Demo interactions stay in each visitor’s browser.",
-        "summary_zh": "校园信息与同伴互助社区原型；演示交互保存在各自浏览器中。",
-        "repository": "https://github.com/JDVANCE9112001/gbu-together-community",
-        "demo": "https://jdvance9112001.github.io/gbu-together-community/",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 11,
-      "title": "GBU First Steps",
-      "title_zh": "GBU First Steps",
-      "summary": "GBU First Steps helps new undergraduates adjust to university life with campus information, learning resources, peer advice, anonymous questions and mutual support.",
-      "summary_zh": "为初入 GBU 的本科生搭建校园支持平台，汇聚校园信息、学习资源与同伴经验，以匿名提问和互助交流，帮助新生适应大学学习与校园生活，逐步建立社交联系。"
-    }
-  },
-  {
-    "group": "G03",
-    "session": "fall-2026",
-    "name": "Kizuna AI",
-    "projects": [
-      {
-        "title": "GBU Process Copilot",
-        "title_zh": "GBU 劳动时管理平台",
-        "summary": "A prototype for activity applications, sign-ups, attendance and staff-reviewed service-hour records.",
-        "summary_zh": "活动申报、报名、签到与劳动时记录管理原型，记录由工作人员审核。",
-        "repository": "https://github.com/Diolch/GBU_Process_Copilot",
-        "demo": "",
-        "stage": "prototype"
-      }
-    ],
-    "showcase": {
-      "number": 12,
-      "title": "GBU Process Copilot",
-      "title_zh": "GBU Process Copilot",
-      "summary": "A sponsored, data-driven labor-practice management system for student affairs staff and undergraduates. It reduces repetitive work across approvals, job sign-ups and allocation, participation and hour reporting.",
-      "summary_zh": "GBU_Process_Copilot为赞助项目，助师生熟悉流程、提升效率。项目成果为面向学工部及本科生的校内数据驱动的劳动实践一站式管理系统；可降低申请审核、工作岗位报名分配、参与报名及时长录入统计导出等人工耗时，减少重复劳动。"
-    }
-  },
-  {
-    "group": "G07",
-    "session": "fall-2026",
-    "name": "Pulse开发与维护",
-    "projects": [
-      {
-        "title": "GBU Pulse – Live Classroom",
-        "title_zh": "GBU Pulse · 课堂互动",
-        "summary": "Course project direction: live classroom activities and class-response collection. Public project links are still to be confirmed.",
-        "summary_zh": "课程项目方向：课堂互动与反馈收集；公开项目链接待确认。",
-        "repository": "",
-        "demo": "",
-        "stage": "planned"
-      }
-    ],
-    "showcase": {
-      "number": 13,
-      "title": "GBU Pulse",
-      "title_zh": "GBU Pulse",
-      "summary": "GBU Pulse supported a semester of Vibe Coding, from lesson preparation and teaching to student answers, questions, group formation and follow-up discussion. Over 90 students used it across 17 classes, and the team kept improving it after class.",
-      "summary_zh": "从老师备课、课堂授课，到学生答题、提问、组队和课后讨论，Pulse 陪我们上完了一学期的 Vibe Coding。超过 90 名学生，17 堂课。我们坐在教室里使用它，也在每次下课后继续改进它。"
     }
   },
   {
@@ -322,6 +46,144 @@
     }
   },
   {
+    "group": "G03",
+    "session": "fall-2026",
+    "name": "Kizuna AI",
+    "projects": [
+      {
+        "title": "GBU Process Copilot",
+        "title_zh": "GBU 劳动时管理平台",
+        "summary": "A prototype for activity applications, sign-ups, attendance and staff-reviewed service-hour records.",
+        "summary_zh": "活动申报、报名、签到与劳动时记录管理原型，记录由工作人员审核。",
+        "repository": "https://github.com/Diolch/GBU_Process_Copilot",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 12,
+      "title": "GBU Process Copilot",
+      "title_zh": "GBU Process Copilot",
+      "summary": "A sponsored, data-driven labor-practice management system for student affairs staff and undergraduates. It reduces repetitive work across approvals, job sign-ups and allocation, participation and hour reporting.",
+      "summary_zh": "GBU_Process_Copilot为赞助项目，助师生熟悉流程、提升效率。项目成果为面向学工部及本科生的校内数据驱动的劳动实践一站式管理系统；可降低申请审核、工作岗位报名分配、参与报名及时长录入统计导出等人工耗时，减少重复劳动。"
+    }
+  },
+  {
+    "group": "G04",
+    "session": "fall-2026",
+    "name": "VibeFlow",
+    "projects": [
+      {
+        "title": "GBU Together",
+        "title_zh": "GBU 同行",
+        "summary": "A campus information and peer-support community prototype. Demo interactions stay in each visitor’s browser.",
+        "summary_zh": "校园信息与同伴互助社区原型；演示交互保存在各自浏览器中。",
+        "repository": "https://github.com/JDVANCE9112001/gbu-together-community",
+        "demo": "https://jdvance9112001.github.io/gbu-together-community/",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 11,
+      "title": "GBU First Steps",
+      "title_zh": "GBU First Steps",
+      "summary": "GBU First Steps helps new undergraduates adjust to university life with campus information, learning resources, peer advice, anonymous questions and mutual support.",
+      "summary_zh": "为初入 GBU 的本科生搭建校园支持平台，汇聚校园信息、学习资源与同伴经验，以匿名提问和互助交流，帮助新生适应大学学习与校园生活，逐步建立社交联系。"
+    }
+  },
+  {
+    "group": "G05",
+    "session": "fall-2026",
+    "name": "flybutter",
+    "projects": [
+      {
+        "title": "KOBE AIRWAYS",
+        "title_zh": "KOBE AIRWAYS · 坠机航班",
+        "summary": "An earlier course project: a browser-based 3D narrative game. The More Convenient GBU project links are still to be confirmed.",
+        "summary_zh": "前期课程项目：浏览器 3D 叙事游戏。“More Convenient GBU”项目链接待确认。",
+        "repository": "https://github.com/CuBernie/groupwork-1",
+        "demo": "https://cubernie.github.io/groupwork-1/",
+        "stage": "course"
+      }
+    ],
+    "showcase": {
+      "number": 8,
+      "title": "GBU Navigation",
+      "title_zh": "GBU 导航",
+      "summary": "GBU Navigation collects seven common campus services on a single page, with search, category filters, theme switching and a live clock. It uses a single file with no external dependencies.",
+      "summary_zh": "GBU 导航把校园门户、课程平台与学习测评等 7 个常用入口收进一页，支持搜索、分类筛选、主题切换与实时时钟；单文件、零外部依赖。"
+    }
+  },
+  {
+    "group": "G06",
+    "session": "fall-2026",
+    "name": "vibe code",
+    "projects": [
+      {
+        "title": "Smart Learning Assistant for Students",
+        "title_zh": "学生智能学习助手",
+        "summary": "Proposed learning-assistant work using Introduction to Computer Science as its starting course. Group repository and website links are still to be confirmed.",
+        "summary_zh": "拟以计算机科学导论为起点开发学习助手；小组仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ],
+    "showcase": {
+      "number": 7,
+      "title": "CatchUp CS101",
+      "title_zh": "CatchUp CS101",
+      "summary": "A Chinese-language CS101 guide for beginners covering computing basics, logic, algorithms, systems and networks. It includes readings, interactive practice and learning profiles.",
+      "summary_zh": "CatchUp CS101 是一个面向初学者的中文 CS101 学习指南，将计算基础、逻辑思维、算法思维、系统思维与网络思维整理成清晰的主题入口，支持概念阅读、交互练习和学习画像，帮助同学从“看懂”走向“会做”。"
+    }
+  },
+  {
+    "group": "G07",
+    "session": "fall-2026",
+    "name": "Pulse开发与维护",
+    "projects": [
+      {
+        "title": "GBU Pulse – Live Classroom",
+        "title_zh": "GBU Pulse · 课堂互动",
+        "summary": "Course project direction: live classroom activities and class-response collection. Public project links are still to be confirmed.",
+        "summary_zh": "课程项目方向：课堂互动与反馈收集；公开项目链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ],
+    "showcase": {
+      "number": 13,
+      "title": "GBU Pulse",
+      "title_zh": "GBU Pulse",
+      "summary": "GBU Pulse supported a semester of Vibe Coding, from lesson preparation and teaching to student answers, questions, group formation and follow-up discussion. Over 90 students used it across 17 classes, and the team kept improving it after class.",
+      "summary_zh": "从老师备课、课堂授课，到学生答题、提问、组队和课后讨论，Pulse 陪我们上完了一学期的 Vibe Coding。超过 90 名学生，17 堂课。我们坐在教室里使用它，也在每次下课后继续改进它。"
+    }
+  },
+  {
+    "group": "G08",
+    "session": "fall-2026",
+    "name": "vibe coding五里香",
+    "projects": [
+      {
+        "title": "Silicon Civilization",
+        "title_zh": "硅基文明",
+        "summary": "A multi-agent experiment framework with scenario plugins, a space-station evacuation workbench, logs and replay. Requires local setup.",
+        "summary_zh": "多智能体实验框架，包含场景插件、空间站撤离研究工作台、日志与回放；需本地部署。",
+        "repository": "https://github.com/xiaole1173/silicon-civilization",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 6,
+      "title": "Silicon Civilization",
+      "title_zh": "硅基文明",
+      "summary": "A replayable, interactive multi-agent experiment. Three AI duty officers negotiate evacuation with limited resources. Separate records of agent behavior and world execution let researchers test rules, permissions and supervision.",
+      "summary_zh": "硅基文明是一个可回放、可干预的多智能体实验台。三个 AI 值班员在有限资源下协商撤离，系统把模型言行与世界执行分开留痕，帮助研究者检验规则、权限与监督能否真正生效。"
+    }
+  },
+  {
     "group": "G09",
     "session": "fall-2026",
     "name": "NULL 5",
@@ -345,26 +207,118 @@
     }
   },
   {
-    "group": "G17",
+    "group": "G10",
     "session": "fall-2026",
-    "name": "桂花凤梨酥",
+    "name": "奶龙 Vibe 编码局",
     "projects": [
       {
-        "title": "Tutoring platform concept",
-        "title_zh": "家教平台构想",
-        "summary": "The meeting notes record a tutoring-platform direction. Project details, repository and website links are still to be confirmed.",
-        "summary_zh": "会议记录中的方向为家教平台；项目详情、仓库与网站链接待确认。",
+        "title": "CampusLoop",
+        "title_zh": "CampusLoop · 校园信息港",
+        "summary": "Lost-and-found, secondhand listings and a message wall. This front-end prototype stores demo data in each visitor’s browser.",
+        "summary_zh": "失物招领、二手市场与留言墙；当前为前端原型，演示数据保存在各自浏览器中。",
+        "repository": "https://github.com/Espoirdre/CampusLoop",
+        "demo": "https://espoirdre.github.io/CampusLoop/",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 4,
+      "title": "CampusLoop",
+      "title_zh": "CampusLoop",
+      "summary": "CampusLoop brings lost and found, secondhand listings and a message wall together. Students can post, search by keyword, filter by category and interact.",
+      "summary_zh": "CampusLoop是校园信息互助平台，集失物招领、二手市场与留言墙于一体。通过发布、关键词搜索、分类筛选和互动，让校园消息更便于查找与交流。"
+    }
+  },
+  {
+    "group": "G11",
+    "session": "fall-2026",
+    "name": "vibe coding group",
+    "projects": [
+      {
+        "title": "NewBurn",
+        "title_zh": "初燃",
+        "summary": "A classroom software prototype demonstrating states, prompts and event logs for an early-fire assistance concept. Requires local setup.",
+        "summary_zh": "家庭初期火灾辅助提示概念的软件演示原型，展示状态、提示和事件日志；需本地部署。",
+        "repository": "https://github.com/Franxisfranxis/NewBurn",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 2,
+      "title": "初燃",
+      "title_zh": "初燃",
+      "summary": "This software prototype uses simulated temperature, smoke, carbon monoxide and visual cues to assess an early kitchen fire and display and speak suggested next steps. It is designed to help in the first minute and does not replace emergency services.",
+      "summary_zh": "初燃是一台面向家庭厨房初期火灾的纯软件原型：它用模拟的温度、烟雾、CO 与视觉线索判断火情级别，用大字和语音提示用户下一步该做什么——关火、盖锅盖或撤离。它不灭火、不替代 119，只帮助人应对最容易慌乱的第一分钟。"
+    }
+  },
+  {
+    "group": "G12",
+    "session": "fall-2026",
+    "name": "AIGC / 农夫",
+    "projects": [
+      {
+        "title": "Campus Radar",
+        "title_zh": "湾觅 Campus Radar",
+        "summary": "Proposed campus-event discovery from email, with event times and announcement links. The matching repository and website are still to be confirmed.",
+        "summary_zh": "拟从校园邮件整理活动时间、公告与报名信息；对应仓库与网站链接待确认。",
         "repository": "",
         "demo": "",
         "stage": "planned"
       }
     ],
     "showcase": {
-      "number": 16,
-      "title": "iRun 湾大校园跑腿",
-      "title_zh": "iRun 湾大校园跑腿",
-      "summary": "Post a campus errand with a pickup location and handoff time. A student heading that way can pick up a parcel or food, or deliver documents.",
-      "summary_zh": "快递还在驿站，自己又走不开？在 iRun 发张单，写清楚去哪儿、几点交接，顺路的同学就能接。取件、带饭、送资料，都可以在这儿找人帮忙。"
+      "number": 10,
+      "title": "BAYMUSE",
+      "title_zh": "BAYMUSE",
+      "summary": "BAYMUSE turns campus messages into events with clear times, locations and conditions. You can check the source message, approve an event for your calendar and get updates when it changes.",
+      "summary_zh": "不用再翻遍邮箱和群聊。BAYMUSE 把校园通知整理成事项，时间、地点和条件一目了然，还能回到原消息核对；你确认后加入日程，有变化会提醒你。"
+    }
+  },
+  {
+    "group": "G13",
+    "session": "fall-2026",
+    "name": "AILab Team",
+    "projects": [
+      {
+        "title": "Project details to be confirmed",
+        "title_zh": "项目详情待确认",
+        "summary": "Project title, repository and website links are still to be confirmed.",
+        "summary_zh": "项目名称、仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ],
+    "showcase": {
+      "number": 9,
+      "title": "GBU AI Lab",
+      "title_zh": "GBU AI Lab",
+      "summary": "AILab supports online coding, model use, homework submission and group collaboration. The team added instructor and administrator roles, class-specific homework management and a feedback channel with anonymous submissions and reply lookup.",
+      "summary_zh": "AILab 让学生在线编程、使用模型、提交作业并组队协作。本组新增任课教师角色和管理员分级，支持多名教师分班授课、按班管理作业，并为师生提供可匿名提交、查询回复的反馈渠道。"
+    }
+  },
+  {
+    "group": "G14",
+    "session": "fall-2026",
+    "name": "Daoguan",
+    "projects": [
+      {
+        "title": "Car Racing Game",
+        "title_zh": "Car · 赛车游戏",
+        "summary": "An earlier Week 05/07 group project: a browser 3D racing game adapted from APEX FORMULA 2026. The Teamwork Manager project links are still to be confirmed.",
+        "summary_zh": "前期 Week 05/07 小组项目：基于 APEX FORMULA 2026 改编的浏览器 3D 赛车游戏。Teamwork Manager 项目链接待确认。",
+        "repository": "https://github.com/smiledcell/car",
+        "demo": "",
+        "stage": "course"
+      }
+    ],
+    "showcase": {
+      "number": 1,
+      "title": "湾边 BaySide",
+      "title_zh": "湾边 BaySide",
+      "summary": "BaySide brings nearby shop reviews and recommendations into one place, starting with restaurants within walking distance. Students can filter by distance, price and taste, read classmates' reviews and leave their own. The project is preparing for closed testing.",
+      "summary_zh": "湾边是校园周边的店铺评价与推荐平台，先把校门外步行可达的餐饮小店收进一个入口，再逐步扩展到奶茶、理发、打印等日常场景。学生可按距离、人均与口味筛选，查看同校同学的真实评价，吃完回到店铺页留一句。当前为内测筹备版。"
     }
   },
   {
@@ -388,6 +342,52 @@
       "title_zh": "BayDesk",
       "summary": "BayDesk is a system-tray productivity app. Turn copied notices into timed task cards, automatically file course documents with undo, and store commonly used information locally for quick copying.",
       "summary_zh": "BayDesk 是常驻系统托盘的桌面效率工具：复制一段群通知，按快捷键就生成带倒计时的任务卡；课程文件拖进来自动按课程归档，可一键撤销；学号等常用信息本地保存、填表一键复制。"
+    }
+  },
+  {
+    "group": "G16",
+    "session": "fall-2026",
+    "name": "closeAI",
+    "projects": [
+      {
+        "title": "GBU MR Campus",
+        "title_zh": "GBU MR Campus · 混合现实校园导览",
+        "summary": "A Unity/PICO mixed-reality campus-model guide prototype. Requires compatible headset hardware; it is not a browser website.",
+        "summary_zh": "基于 Unity/PICO 的校园实体沙盘混合现实导览原型，需要适配头显，暂无浏览器网站。",
+        "repository": "https://github.com/berhbro/GBU_MR_Campus",
+        "demo": "",
+        "stage": "prototype"
+      }
+    ],
+    "showcase": {
+      "number": 5,
+      "title": "ItemForge",
+      "title_zh": "ItemForge",
+      "summary": "ItemForge helps high-school mathematics teachers generate questions to specification. Multiple models solve them blindly, and an independent check substitutes answers back into the problems. Failed checks can trigger up to three rounds, and approved questions and answers export to HTML.",
+      "summary_zh": "ItemForge 帮助高中数学教师按规格出题。系统让多个模型盲解，再独立求解并逐条回代。未通过时按反馈重出，最多三轮，通过后可将题目和参考答案导出为 HTML。"
+    }
+  },
+  {
+    "group": "G17",
+    "session": "fall-2026",
+    "name": "桂花凤梨酥",
+    "projects": [
+      {
+        "title": "Tutoring platform concept",
+        "title_zh": "家教平台构想",
+        "summary": "The meeting notes record a tutoring-platform direction. Project details, repository and website links are still to be confirmed.",
+        "summary_zh": "会议记录中的方向为家教平台；项目详情、仓库与网站链接待确认。",
+        "repository": "",
+        "demo": "",
+        "stage": "planned"
+      }
+    ],
+    "showcase": {
+      "number": 16,
+      "title": "iRun 湾大校园跑腿",
+      "title_zh": "iRun 湾大校园跑腿",
+      "summary": "Post a campus errand with a pickup location and handoff time. A student heading that way can pick up a parcel or food, or deliver documents.",
+      "summary_zh": "快递还在驿站，自己又走不开？在 iRun 发张单，写清楚去哪儿、几点交接，顺路的同学就能接。取件、带饭、送资料，都可以在这儿找人帮忙。"
     }
   }
 ]
