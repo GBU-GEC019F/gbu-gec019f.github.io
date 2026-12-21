@@ -75,8 +75,8 @@ function renderShowcase(list, query) {
     details.append(node('summary', isChinese ? '点击查看详情' : 'Click for details'), node('p', summary));
     const submitted = catalog.projects.find(p => p.session === group.session && p.group === group.group &&
       [p.title, p.title_zh].some(name => name && [project.title, project.title_zh].includes(name)) &&
-      isGitHubPages(p.demo));
-    const website = isGitHubPages(project.website) ? project.website : submitted?.demo;
+      isHttpsUrl(p.demo));
+    const website = isHttpsUrl(project.website) ? project.website : submitted?.demo;
     if (website) details.append(link(isChinese ? '访问项目网站' : 'Open project website', website));
     else details.append(node('p', isChinese ? '项目网站待小组提交。' : 'Awaiting the team’s project website.'));
     const posterLink = node('a', isChinese ? '打开项目海报' : 'Open project poster');
@@ -87,10 +87,10 @@ function renderShowcase(list, query) {
     list.append(article);
   }
 }
-function isGitHubPages(url) {
+function isHttpsUrl(url) {
   try {
     const page = new URL(url);
-    return page.protocol === 'https:' && page.hostname.endsWith('.github.io');
+    return page.protocol === 'https:' && Boolean(page.hostname) && !page.username && !page.password;
   } catch {
     return false;
   }
