@@ -93,8 +93,6 @@ def group_directory():
                 raise ValueError("Unexpected showcase fields")
             if "website" in showcase:
                 url(showcase, "website", required=True)
-                if not (urlparse(showcase["website"]).hostname or "").endswith(".github.io"):
-                    raise ValueError("The showcase website must be hosted on GitHub Pages")
             number = showcase["number"]
             if type(number) is not int or not 1 <= number <= len(GROUPS) or (key[0], number) in showcase_numbers:
                 raise ValueError("Invalid or duplicate showcase number")
