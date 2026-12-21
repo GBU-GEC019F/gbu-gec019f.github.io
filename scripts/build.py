@@ -147,6 +147,10 @@ def build():
     (destination / "assets/gbu").mkdir(parents=True, exist_ok=True)
     for filename in ("course-logo.png", "showcase-cover.png", "campus-line-art.png"):
         shutil.copyfile(ROOT / "assets/gbu" / filename, destination / "assets/gbu" / filename)
+    (destination / "assets/showcase").mkdir(parents=True, exist_ok=True)
+    showcase_files = ("hero.webp", "opening.webm", *(f"{n:02}.webp" for n in range(1, 18)))
+    for filename in showcase_files:
+        shutil.copyfile(ROOT / "assets/showcase" / filename, destination / "assets/showcase" / filename)
     (destination / "data").mkdir(exist_ok=True)
     (destination / "data/catalog.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (destination / "templates").mkdir(exist_ok=True)
