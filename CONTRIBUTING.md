@@ -1,9 +1,9 @@
-# Submit your GitHub Pages link
+# Submit your portfolio or project link
 
 Use the link collection form shared by the teaching team in the class WeCom chat.
 
 - **Individual portfolio:** Each student submits a public display name and the HTTPS URL of their personal GitHub Pages homepage.
-- **Group showcase:** One representative submits the group number (01–17), brochure project title, and the direct HTTPS GitHub Pages URL for the project.
+- **Group showcase:** One representative submits the group number (01–17), brochure project title, and a direct HTTPS link to the public project or demo page. Any hosting provider is welcome.
 
 Open your link while signed out to confirm that visitors can access it. To correct a link, resubmit it through the same channel. Submit any source repository, exact commit, or other required evidence separately through the assignment submission process.
 
