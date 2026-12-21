@@ -86,11 +86,28 @@ function isGitHubPages(url) {
     return false;
   }
 }
+function groupFilters() {
+  const directory = new Map((catalog.group_directory || [])
+    .filter(entry => entry.session === catalog.session.id)
+    .map(entry => [entry.group, entry]));
+  return catalog.groups.map(group => {
+    const entry = directory.get(group);
+    const number = entry?.showcase?.number;
+    const title = isChinese ? entry?.showcase?.title_zh : entry?.showcase?.title;
+    return {group, number, label: number ? String(number).padStart(2, '0') : group, name: title || entry?.name};
+  }).sort((a, b) => (a.number ?? Infinity) - (b.number ?? Infinity));
+}
+function publicGroupLabel(group) {
+  return groupFilters().find(item => item.group === group)?.label || group;
+}
+function resolveGroup(value) {
+  return groupFilters().find(item => item.label === value || item.group === value)?.group || 'all';
+}
 function renderProjects(syncURL = true) {
   const query = el('search').value.trim().toLowerCase();
   const records = [...catalog.projects, ...directoryRecords()].filter(p => p.session === catalog.session.id && (activeGroup === 'all' || p.group === activeGroup) && [p.title, p.title_zh || '', p.summary, p.summary_zh || '', p.group, p.group_name || '', ...(p.tags || [])].join(' ').toLowerCase().includes(query));
   for (const button of el('group-filters').children) button.setAttribute('aria-pressed', String(button.dataset.group === activeGroup));
-  el('collection-title').textContent = activeGroup === 'all' ? t('all') : t('group') + activeGroup;
+  el('collection-title').textContent = activeGroup === 'all' ? t('all') : t('group') + publicGroupLabel(activeGroup);
   const linked = records.filter(p => p.repository).length;
   const pending = records.filter(p => !p.repository).length;
   el('result-count').textContent = isChinese ? `${linked} 个项目有仓库链接 · ${pending} 项待补充` : `${linked} projects with repository links · ${pending} awaiting links`;
@@ -101,11 +118,11 @@ function renderProjects(syncURL = true) {
       const box = empty(t('none'), t('searchHelp'), t('clear'), '#projects');
       box.querySelector('a').addEventListener('click', event => { event.preventDefault(); activeGroup = 'all'; el('search').value = ''; renderProjects(); el('search').focus(); });
       list.append(box);
-    } else list.append(empty(activeGroup === 'all' ? t('first') : t('firstGroup', {group:activeGroup}), t(activeGroup === 'all' ? 'emptyAll' : 'emptyGroup', {session:sessionLabel()}), t('join'), '#publish'));
+    } else list.append(empty(activeGroup === 'all' ? t('first') : t('firstGroup', {group:publicGroupLabel(activeGroup)}), t(activeGroup === 'all' ? 'emptyAll' : 'emptyGroup', {session:sessionLabel()}), t('join'), '#publish'));
   }
   for (const p of records) {
     const article = node('article', undefined, 'project');
-    const groupLabel = node('span', p.group, 'group'); groupLabel.title = p.group_name || p.group; article.append(groupLabel);
+    const groupLabel = node('span', publicGroupLabel(p.group), 'group'); groupLabel.title = p.group_name || p.group; article.append(groupLabel);
     const main = node('div'); main.append(node('h4', isChinese && p.title_zh ? p.title_zh : p.title));
     if (p.group_name) main.append(node('div', p.group_name, 'tags'));
     if (p.stage) main.append(node('div', ({course:['Earlier course project','前期课程项目'], prototype:['Project prototype','项目原型'], planned:['Project direction · links pending','项目方向 · 链接待补充']})[p.stage][isChinese ? 1 : 0], 'tags'));
@@ -120,7 +137,7 @@ function renderProjects(syncURL = true) {
   }
   if (syncURL) {
     const url = new URL(location.href);
-    activeGroup === 'all' ? url.searchParams.delete('group') : url.searchParams.set('group', activeGroup);
+    activeGroup === 'all' ? url.searchParams.delete('group') : url.searchParams.set('group', publicGroupLabel(activeGroup));
     query ? url.searchParams.set('q', el('search').value.trim()) : url.searchParams.delete('q');
     history.replaceState(null, '', url);
   }
@@ -137,13 +154,14 @@ async function load() {
     document.querySelector('nav a[href="#highlights"]').hidden = !showHighlights;
     if (!catalog.session?.id || !catalog.session?.label || !Array.isArray(catalog.groups) || !Array.isArray(catalog.projects) || !Array.isArray(catalog.students)) throw new Error('Catalog invalid');
     el('gallery-title').textContent = t('gallery', {session:sessionLabel()});
-    el('session-description').textContent = t('sessionDescription', {session:sessionLabel(), first:catalog.groups[0], last:catalog.groups.at(-1)});
+    const filters = groupFilters();
+    el('session-description').textContent = t('sessionDescription', {session:sessionLabel(), first:filters[0]?.label, last:filters.at(-1)?.label});
     el('session-team').replaceWith(Object.assign(link(t('team', {session:sessionLabel()}), catalog.session.team_url), { id: 'session-team' }));
-    if (!catalog.groups.includes(activeGroup)) activeGroup = 'all';
+    activeGroup = resolveGroup(activeGroup);
     el('group-filters').replaceChildren();
-    for (const group of ['all', ...catalog.groups]) {
-      const b = node('button', group === 'all' ? t('all') : group); b.type = 'button'; b.dataset.group = group;
-      const info = (catalog.group_directory || []).find(g => g.group === group && g.session === catalog.session.id); if (info) b.setAttribute('aria-label', group + ' · ' + info.name);
+    for (const {group, label, name} of [{group: 'all', label: t('all')}, ...filters]) {
+      const b = node('button', label); b.type = 'button'; b.dataset.group = group;
+      if (name) b.setAttribute('aria-label', label + ' · ' + name);
       b.addEventListener('click', () => { activeGroup = group; renderProjects(); }); el('group-filters').append(b);
     }
     el('search').disabled = false;
@@ -167,6 +185,6 @@ async function load() {
 el('search').addEventListener('input', () => { if (catalog) renderProjects(); });
 window.addEventListener('popstate', () => {
   if (!catalog) return;
-  const p = new URLSearchParams(location.search); activeGroup = catalog.groups.includes(p.get('group')) ? p.get('group') : 'all'; el('search').value = p.get('q') || ''; renderProjects(false);
+  const p = new URLSearchParams(location.search); activeGroup = resolveGroup(p.get('group')); el('search').value = p.get('q') || ''; renderProjects(false);
 });
 load();
