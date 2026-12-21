@@ -44,7 +44,7 @@ class BilingualTests(unittest.TestCase):
         for target in ('#projects','#portfolios','#publish','#highlights',
                        'fall-2026/highlights/','fall-2026/highlights/progress.html',
                        'fall-2026/highlights/play.html','fall-2026/highlights/reflections.html',
-                       'templates/project.json','templates/student.json'):
+                       '#portfolio-guide','#publish'):
             self.assertIn(target,en.links)
             self.assertIn(target,zh.links)
     def test_copy_and_assets(self):
