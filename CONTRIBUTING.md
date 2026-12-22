@@ -1,8 +1,8 @@
 # Submit your portfolio or project link
 
-Use the link collection form shared by the teaching team in the class WeCom chat.
+Use the [GitHub submission form](https://github.com/GBU-GEC019F/gbu-gec019f.github.io/issues/new?template=showcase-submission.yml) for personal homepages and additional group projects. Submissions are public. The teaching team reviews each link before adding it to the course website.
 
-- **Individual portfolio:** Each student submits a public display name and the HTTPS URL of their personal GitHub Pages homepage.
+- **Individual portfolio:** Each student submits their GitHub username and the HTTPS URL of their personal GitHub Pages homepage.
 - **Group showcase:** One representative submits the group number (01–17), brochure project title, and a direct HTTPS link to the public project or demo page. Any hosting provider is welcome.
 
 Open your link while signed out to confirm that visitors can access it. To correct a link, resubmit it through the same channel. Submit any source repository, exact commit, or other required evidence separately through the assignment submission process.
