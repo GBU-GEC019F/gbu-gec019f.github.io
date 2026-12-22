@@ -30,3 +30,13 @@ html[lang=zh-CN] body{line-height:1.8}html[lang=zh-CN] .introduction h1{font-siz
 .showcase-grid > .empty { grid-column:1/-1; }
 @media(max-width:900px) { .showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:620px) { .showcase-hero,.showcase-grid { grid-template-columns:1fr; } .showcase-hero { padding-top:24px; } }
+
+/* Homework highlights */
+.highlights:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: clamp(20px, 4vw, 42px); }
+.highlights-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.highlights-links a, .highlights-links a + a { align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; padding: 14px 16px; min-height: 76px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.highlights-links a:hover, .highlights-links a:focus-visible { border-color: var(--accent); }
+@media (max-width: 600px) {
+  .highlights-links { grid-template-columns: minmax(0, 1fr); }
+  .highlights-links a, .highlights-links a + a { flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; }
+}
