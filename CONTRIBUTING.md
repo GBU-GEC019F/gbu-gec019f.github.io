@@ -1,6 +1,6 @@
 # Submit your portfolio or project link
 
-Use the [GitHub submission form](https://github.com/GBU-GEC019F/gbu-gec019f.github.io/issues/new?template=showcase-submission.yml) for personal homepages and additional group projects. Submissions are public. The teaching team reviews each link before adding it to the course website.
+Use the [GitHub submission form](https://github.com/GBU-GEC019F/fall-2026-submissions/issues/new?template=showcase-submission.yml) for personal homepages and additional group projects. Sign in with the GitHub account that joined the Fall 2026 Class team. The teaching team reviews each link before adding it to the course website.
 
 - **Individual portfolio:** Each student submits their GitHub username and the HTTPS URL of their personal GitHub Pages homepage.
 - **Group showcase:** One representative submits the group number (01–17), brochure project title, and a direct HTTPS link to the public project or demo page. Any hosting provider is welcome.
