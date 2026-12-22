@@ -47,7 +47,7 @@ class BilingualTests(unittest.TestCase):
         self.assertIn('fall-2026/highlights/progress.html', zh.links)
         for target in ('#projects','#portfolios','#publish','#highlights',
                        'fall-2026/highlights/play.html','fall-2026/highlights/reflections.html',
-                       '#portfolio-guide','#publish'):
+                       'https://github.com/GBU-GEC019F/gbu-gec019f.github.io/issues/new?template=showcase-submission.yml','#publish'):
             self.assertIn(target,en.links)
             self.assertIn(target,zh.links)
     def test_copy_and_assets(self):

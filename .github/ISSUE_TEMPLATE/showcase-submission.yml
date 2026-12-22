@@ -1,0 +1,37 @@
+name: "Submit course work / 提交课程作品"
+description: "Share a public personal homepage or additional group project. 提交公开的个人主页或其他小组作品。"
+title: "[Course work] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This submission is public. Share only information you want published. Omit student IDs, private contact details, and credentials.
+        这条 Issue 将公开显示。请勿填写学号、私人联系方式或账号凭据。
+  - type: dropdown
+    id: submission-type
+    attributes:
+      label: "Submission type / 提交类型"
+      options:
+        - "Personal GitHub Pages homepage / 个人 GitHub Pages 主页"
+        - "Additional group project / 其他小组作品"
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: "GitHub username or group / GitHub 用户名或项目组"
+      description: "For a group, enter the course group number (01–17) and name. 小组请填写课程网站上的组号和组名。"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: "Public website link / 公开作品网址"
+      description: "For a personal homepage, enter https://username.github.io/. For a group project, enter the direct public HTTPS project or demo URL. Check that it opens without signing in."
+    validations:
+      required: true
+  - type: input
+    id: display-title
+    attributes:
+      label: "Project title or public display name / 项目名称或公开展示名"
+      description: "Group submissions should include the project title. Personal submissions can use the GitHub username. 小组请填写项目名称，个人可使用 GitHub 用户名。"
