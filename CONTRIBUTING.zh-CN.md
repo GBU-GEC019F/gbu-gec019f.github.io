@@ -1,6 +1,6 @@
 # 提交个人主页或项目链接
 
-个人主页和其他小组作品请通过 [GitHub 提交表单](https://github.com/GBU-GEC019F/gbu-gec019f.github.io/issues/new?template=showcase-submission.yml) 提交。提交内容将公开显示，教学团队审核后再更新课程网站。
+个人主页和其他小组作品请通过 [GitHub 提交表单](https://github.com/GBU-GEC019F/fall-2026-submissions/issues/new?template=showcase-submission.yml) 提交。请使用已加入 Fall 2026 Class 团队的 GitHub 账号登录。教学团队审核后再更新课程网站。
 
 - **个人作品主页：** 每位同学提交GitHub 用户名和个人 GitHub Pages 主页的 HTTPS 链接。
 - **小组展示项目：** 每组选一位代表，提交小组编号（01–17）、作品展手册中的项目名称，以及可直达公开项目页面或演示页面的 HTTPS 链接。托管平台不限。
